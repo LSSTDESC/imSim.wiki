@@ -11,7 +11,7 @@ This summary table should give a high level overview of effects.  For detailed i
 | Xtalk            | Yes         |  camera_readout.py        |      Unknown             |                   |            | xtalk values come from PhoSim segmentation.txt |
 | CTE              | Yes         |   camera_readout.py       |                   |                   |            | |
 | Hot Pixels/Rows  | Yes(*)         |          |                   |                   |            | We will mask locations without actually simulating them.|
-| Fringing         | No          |          |                   |                   |            | |
+| Fringing         | No          |          |                   |                   |            | Some formalism and a standalone simulation [here](https://confluence.slac.stanford.edu/pages/viewpage.action?pageId=215845587) |
 | Cosmic Rays      | Yes         |          |Template data taken from ITL test stands at UofA.   | | | We should normalize to mountain level. |
 | CTE              | Yes         |          |                   |                   |            | |
 | Edge rolloff     | No         |          |                   |                   |            | |
