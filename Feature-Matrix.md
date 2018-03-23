@@ -4,7 +4,7 @@ This summary table should give a high level overview of effects.  For detailed i
 
 | Effect           | Implemented | Code Loc | Data/Model Source | Short desc. | Validation ref | Notes |
 | --------         | ------------| -------  | ----------------- | ----------- | ---------- | ----- |
-| Brighter Fatter  | Yes         |          |                   |                   |            | |
+| Brighter Fatter  | Yes         |   Implemented in GalSim(link)  | BF slopes measured on TS-X See LCA-XXX| GalSim reads in output from full electrostatic solver and does linear interpolation | See page link| | 
 | Tree Rings       | Yes         |   tree_rings.py       |  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | See Page link          | Two amplitude levels used to simulate hybrid focal plane. |
 | CTE              | Yes         |  camera_readout.py        |                   |                   |            | |
 | Noise Rate       | Yes         |  camera_readout.py        |                   |                   |            | Noise rate is YYY|
