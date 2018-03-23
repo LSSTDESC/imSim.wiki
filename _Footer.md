@@ -1,1 +1,1 @@
-The Dark Energy Science Collaboration imSim wiki.
+The Dark Energy Science Collaboration imSim wiki
