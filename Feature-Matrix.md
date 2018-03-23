@@ -5,7 +5,7 @@ This summary table should give a high level overview of effects.  For detailed i
 | Effect           | Implemented | Code Loc | Data/Model Source | Short desc. | Validation ref | Notes |
 | --------         | ------------| -------  | ----------------- | ----------- | ---------- | ----- |
 | Brighter Fatter  | Yes         |          |                   |                   |            | |
-| Tree Rings       | Yes         |          |                   |                   |            | |
+| Tree Rings       | Yes         |          |  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.                 |                   |            | |
 | CTE              | Yes         |          |                   |                   |            | |
 | Noise Rate       | Yes         |          |                   |                   |            | |
 | Xtalk            | Yes         |          |                   |                   |            | |
