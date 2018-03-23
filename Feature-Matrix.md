@@ -6,10 +6,10 @@ This summary table should give a high level overview of effects.  For detailed i
 | --------         | ------------| -------  | ----------------- | ----------- | ---------- | ----- |
 | Brighter Fatter  | Yes         |          |                   |                   |            | |
 | Tree Rings       | Yes         |   tree_rings.py       |  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | See Page link          | Two amplitude levels used to simulate hybrid focal plane. |
-| CTE              | Yes         |          |                   |                   |            | |
-| Noise Rate       | Yes         |          |                   |                   |            | Noise rate is YYY|
-| Xtalk            | Yes         |          |                   |                   |            | |
-| CTE              | Yes         |          |                   |                   |            | |
+| CTE              | Yes         |  camera_readout.py        |                   |                   |            | |
+| Noise Rate       | Yes         |  camera_readout.py        |                   |                   |            | Noise rate is YYY|
+| Xtalk            | Yes         |  camera_readout.py        |      Unknown             |                   |            | xtalk values come from PhoSim segmentation.txt |
+| CTE              | Yes         |   camera_readout.py       |                   |                   |            | |
 | Hot Pixels/Rows  | Yes(*)         |          |                   |                   |            | We will mask locations without actually simulating them.|
 | Fringing         | No          |          |                   |                   |            | |
 | Cosmic Rays      | Yes         |          |Template data taken from ITL test stands at UofA.   | | | We should normalize to mountain level. |
@@ -25,4 +25,3 @@ This summary table should give a high level overview of effects.  For detailed i
 | Vignetting  | No         |          |                   |                   |            | |
 | Ghosts  | No         |          |                   |                   |            | Not currently possible|
 | Abberated optics  | Yes         |          |   Sensitivity matrix from LSST SE LCA-XXX                |    Difference from AO corrected mean represented as a sum of zernikes contributing a phase screen.               |            |  |
-
