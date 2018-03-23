@@ -5,17 +5,17 @@ This summary table should give a high level overview of effects.  For detailed i
 | Effect           | Implemented | Code Loc | Data/Model Source | Short desc. | Validation ref | Notes |
 | --------         | ------------| -------  | ----------------- | ----------- | ---------- | ----- |
 | Brighter Fatter  | Yes         |          |                   |                   |            | |
-| Tree Rings       | Yes         |          |  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.                 |                   |            | |
+| Tree Rings       | Yes         |   tree_rings.py       |  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | See Page          | Two amplitude levels used to simulate hybrid focal plane. |
 | CTE              | Yes         |          |                   |                   |            | |
-| Noise Rate       | Yes         |          |                   |                   |            | |
+| Noise Rate       | Yes         |          |                   |                   |            | Noise rate is YYY|
 | Xtalk            | Yes         |          |                   |                   |            | |
 | CTE              | Yes         |          |                   |                   |            | |
-| Hot Pixels/Rows  | Yes         |          |                   |                   |            | |
+| Hot Pixels/Rows  | Yes(*)         |          |                   |                   |            | We will mask locations without actually simulating them.|
 | Fringing         | No          |          |                   |                   |            | |
 | Cosmic Rays      | Yes         |          |Template data taken from ITL test stands at UofA.   | | | We should normalize to mountain level. |
 | CTE              | Yes         |          |                   |                   |            | |
 | Edge rolloff     | No         |          |                   |                   |            | |
-
+| Bleeding         | No         |          |    Test stand at Davis. Specialized bleed run.               |                    |           |Current tests ill exploring behavior at the midline for ITL and E2V sensors |
 ### Atmospheric model
 
 ### Optical model
