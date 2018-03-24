@@ -13,7 +13,7 @@ This summary table should give a high level overview of effects.  For detailed i
 | Fringing         | No          |          |                   |                   |            | Some formalism and a standalone simulation [here](https://confluence.slac.stanford.edu/pages/viewpage.action?pageId=215845587). The hooks to implement code for this in exist now in the GalSim API (more info needed) |
 | Cosmic Rays      | Yes         | cosmic_rays.py   |Template data taken from ITL test stands at UofA.   | | | We should normalize to mountain level. |
 | Edge rolloff     | No         |          |                   |                   |            | |
-| Bleeding         | No         |          |    Test stand at Davis. Specialized bleed run.               |                    |           |Current tests ill exploring behavior at the midline for ITL and E2V sensors |
+| Bleeding         | No         |          |    Test stand at Davis. Specialized bleed run.               |                    | |Current tests are exploring behavior at the midline for ITL and E2V sensors |
 ### Atmospheric model
 
 ### Optical model
