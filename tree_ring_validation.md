@@ -10,7 +10,7 @@ Craig Lage, Mike Jarvis
 See talk by Craig Lage [here](https://confluence.slac.stanford.edu/display/LSSTDESC/January+-+June+2018)
 
 ## Data Provenance: 
-Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun Park. Sensors include:
+Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun Park on ????. Sensors include:
 1. ITL-017
 2. ITL-098
 3. ITL-206
