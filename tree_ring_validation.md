@@ -3,13 +3,13 @@ During the growing of silicon boules the doping percentage can vary over time bu
 
 For introduction see [Need Link](blank)
 
-# Contact person(s) if any:
+## Contact person(s) if any:
 Craig Lage, Mike Jarvis
 
-# Reference Material
+## Reference Material
 See talk by Craig Lage [here](https://confluence.slac.stanford.edu/display/LSSTDESC/January+-+June+2018)
 
-# Data Provenance: 
+## Data Provenance: 
 Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun Park. Sensors include:
 1. ITL-017
 2. ITL-098
@@ -21,7 +21,7 @@ Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun 
 (note disagreement with summary numbers above)
 
 
-# Model Details
+## Model Details
 
 It is noticed in the data that the tree ring amplitude increase as moving away from the center. The relationship can be parameterized to a A+B*r^4 model.  The tree rings can not be represented by single sinusoid. Measured spectral power is shown below:
 
@@ -29,13 +29,13 @@ It is noticed in the data that the tree ring amplitude increase as moving away f
 
 Based on the Fourier transform of the data, draw a range of frequencies (20 total). 75% have a spatial frequency drawn from a Gaussian with a mean of 60 pixels and a sigma of 10 pixels. 25% have a spatial frequency drawn from a Gaussian with a mean of 35 pixels and a sigma of 10 pixels.  Each frequency is also given a random phase.
 
-# Validation Criteria
+## Validation Criteria
 
 Area deviations and pixel shifts between the data and several simulated tree rings are compared statistically (need quantitative measure).
 
-# Validation Results
+## Validation Results
 
-Current image (see image!) show qualitative approval.
+Current image (need to learn how to insert image!) show qualitative approval.
 
 # Relevant Project Team for approval if any: 
 Camera
