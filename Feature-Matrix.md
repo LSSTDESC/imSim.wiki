@@ -5,7 +5,7 @@ This summary table should give a high level overview of effects.  For detailed i
 | Effect | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
 | -------| ---------------| ----------------- | ----------- | ------------------ |
 | Brighter Fatter  | Implemented in GalSim(link) | BF slopes measured on TS-X See LCA-XXX| GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link| | 
-| Tree Rings | tree_rings.py|  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | See Page [link](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation), Two amplitude levels used to simulate hybrid focal plane. |
+| Tree Rings | tree_rings.py|  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | Page: [link](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation) <br> Two amplitude levels used to simulate hybrid focal plane. |
 | CTE  |camera_readout.py| | | | |
 | Noise Rate | camera_readout.py| | | | Noise rate is YYY|
 | Xtalk | camera_readout.py | Unknown | xtalk values come from PhoSim segmentation.txt. A notebook for parsing the file can be found [here](https://github.com/LSSTDESC/DC2_Repo/blob/master/Notebooks/PhoSim%20Instrumental%20Configuration.ipynb) |
