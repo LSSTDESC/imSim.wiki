@@ -7,3 +7,8 @@ Below you can find more detailed documentation of the models and techniques used
 
 Details of features and their implementation model and validation can be found in 
 [Feature Matrix](https://github.com/LSSTDESC/imSim/wiki/Feature-Matrix).
+
+More documentation can be found below including
+1. Command line options
+2. Config file options
+3. Instance catalog input description
