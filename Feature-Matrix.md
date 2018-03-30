@@ -1,5 +1,13 @@
 This summary table should give a high level overview of effects.  For detailed information please make/link to a subpage or appropriate reference.
 
+To add a validation page to an effect you can make a new page using this text for your template
+
+```
+a
+```
+
+and link it to the effect in the last column.
+
 ### Sensor Effects
 
 | Effect | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
