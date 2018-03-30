@@ -8,11 +8,11 @@ To add a validation page to an effect you can make a new page using this templat
 Include Introductory text
 
 ## Contact person(s) if any:
-## Reference Material
+## Reference Material:
 ## Data Provenance: 
-## Model Details
-## Validation Criteria
-## Validation Results
+## Model Details:
+## Validation Criteria:
+## Validation Results:
 ## Relevant Project Team for input if any: 
 ## Release and approval log:
 ```
