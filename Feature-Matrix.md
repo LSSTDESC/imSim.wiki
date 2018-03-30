@@ -17,12 +17,18 @@ This summary table should give a high level overview of effects.  For detailed i
 
 ### Sky Model
 
+| Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
+| -------- | ------------   | ----------------- | ----------- | ----------------------- |
+
 ### Atmospheric model
+
+| Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
+| -------- | ------------   | ----------------- | ----------- | ----------------------- |
 
 ### Optical model
 
 | Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
-| -------- | ------------   | ----------------- | ----------- | --------------- |
+| -------- | ------------   | ----------------- | ----------- | ----------------------- |
 | Vignetting  | Not yet| | | |
 | Ghosts  | Not currently possible| | | There is currently no optical ray trace|
 | Abberated optics  | in PR |   Sensitivity matrix from LSST SE LCA-XXX                |    Difference from AO corrected mean represented as a sum of zernikes contributing a phase screen.               |  |
