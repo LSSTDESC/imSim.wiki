@@ -1,6 +1,6 @@
 This summary table should give a high level overview of effects.  For detailed information please make/link to a subpage or appropriate reference.
 
-To add a validation page to an effect you can make a new page using this text for your template
+To add a validation page to an effect you can make a new page using this template for your text.
 
 ```
 # Effect: 
@@ -8,19 +8,12 @@ To add a validation page to an effect you can make a new page using this text fo
 Include Introductory text
 
 ## Contact person(s) if any:
-
 ## Reference Material
-
 ## Data Provenance: 
-
 ## Model Details
-
 ## Validation Criteria
-
 ## Validation Results
-
 ## Relevant Project Team for input if any: 
-
 ## Release and approval log:
 ```
 
