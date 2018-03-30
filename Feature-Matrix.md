@@ -2,7 +2,7 @@ This summary table should give a high level overview of effects.  For detailed i
 
 ### Sensor Effects
 
-| Effect | Implementation | Data/Model Source | Short desc. | Validation Reference & Notes |
+| Effect | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
 | -------| ---------------| ----------------- | ----------- | ------------------ |
 | Brighter Fatter  | Implemented in GalSim(link) | BF slopes measured on TS-X See LCA-XXX| GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link| | 
 | Tree Rings | tree_rings.py|  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | See Page [link](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation), Two amplitude levels used to simulate hybrid focal plane. |
@@ -21,7 +21,7 @@ This summary table should give a high level overview of effects.  For detailed i
 
 ### Optical model
 
-| Effect   | Implementation | Data/Model Source | Short desc. | Validation ref & Notes |
+| Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
 | -------- | ------------   | ----------------- | ----------- | --------------- |
 | Vignetting  | Not yet| | | |
 | Ghosts  | See note| | | Not currently possible|
