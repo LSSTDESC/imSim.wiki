@@ -37,8 +37,8 @@ Area deviations and pixel shifts between the data and several simulated tree rin
 
 Current image (need to learn how to insert image!) show qualitative approval.
 
-## Relevant Project Team for approval if any: 
+## Relevant Project Team for input if any: 
 Camera
 
-## Sign off date:
-5/1/2019
+## Release and approval log:
+03/30/18 - Initial Version - CWW
