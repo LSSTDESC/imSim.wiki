@@ -8,7 +8,7 @@ This summary table should give a high level overview of effects.  For detailed i
 | Tree Rings | tree_rings.py|  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | Page: [link](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation) <br> Two amplitude levels used to simulate hybrid focal plane. |
 | CTE  |camera_readout.py| | | | |
 | Noise Rate | camera_readout.py| | | | Noise rate is YYY|
-| Xtalk | camera_readout.py | Unknown | xtalk values come from PhoSim segmentation.txt. A notebook for parsing the file can be found [here](https://github.com/LSSTDESC/DC2_Repo/blob/master/Notebooks/PhoSim%20Instrumental%20Configuration.ipynb) |
+| Xtalk | camera_readout.py | Currently Unknown | | xtalk values come from a PhoSim segmentation.txt. A notebook for parsing the file can be found [here](https://github.com/LSSTDESC/DC2_Repo/blob/master/Notebooks/PhoSim%20Instrumental%20Configuration.ipynb).  The values used by imSim are a local copy.|
 | Hot Pixels/Rows  | See Note | | | We will mask locations without actually simulating them.|
 | Fringing         | Not yet | | | Some formalism and a standalone simulation [here](https://confluence.slac.stanford.edu/pages/viewpage.action?pageId=215845587). The hooks to implement code for this in exist now in the GalSim API (more info needed) |
 | Cosmic Rays      | cosmic_rays.py |Template data taken from ITL test stands at UofA.   | | We should normalize to mountain level. |
