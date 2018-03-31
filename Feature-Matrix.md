@@ -19,7 +19,8 @@ Include Introductory text
 
 and link it to the effect in the last column.
 
-Goto directly to [Sensor Effects](#sensor-effects) - [Sky Model](#sky-model) - [Atmospheric Model](#atmospeheric-model) - [Sky Model](#sky-model) - [Optical Model](#optical-model) - [Calibration Products](#calibration-products)
+Goto directly to: <br> 
+[Sensor Effects](#sensor-effects) - [Sky Model](#sky-model) - [Atmospheric Model](#atmospeheric-model) - [Sky Model](#sky-model) - [Optical Model](#optical-model) - [Calibration Products](#calibration-products)
 
 ### Sensor Effects
 
