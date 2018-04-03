@@ -41,6 +41,7 @@ Go directly to: <br>
 
 | Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
 | -------- | ------------   | ----------------- | ----------- | ----------------------- |
+| Sky Background| LSST eups package [git repo](https://github.com/lsst/sims_skybrightness) | Based on [ESO sky brightness model](http://www.eso.org/observing/etc/bin/gen/form?INS.MODE=swspectr+INS.NAME=SKYCALC) and all sky camera data from LSST site for twilight sky. | The model includes light from twilight (scattered sunlight), zodiacal light (scattered sunlight from SS dust), scattered moonlight, airglow, and emission lines from the upper and lower atmosphere. The model can return SEDs or magnitude per sq arcsec in LSST filters.  | Validation plots in the [SPIE paper](https://ui.adsabs.harvard.edu/#abs/2016SPIE.9910E..1AY/abstract). Note the model does not include any "weather" (e.g., clouds, variable OH emission). There is an option to change the solar activity, which scales the airglow component. |
 
 ### Atmospheric model
 
