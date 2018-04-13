@@ -45,7 +45,7 @@ Go directly to: <br>
 
 ### System Throughputs
 
-All of the system throughputs are recorded in https://github.com/lsst/throughputs/tree/master/baseline.   This information is copied from the System Engineering database.  More information can be found in the [REAMDE](https://github.com/lsst/throughputs/blob/master/baseline/README.md) file. In that directory you can find a graphically representation of the total throughput along with datafilee representing each component and the total throughput for each element. The file representing each throughput curve is referenced below.
+All of the system throughputs are recorded in [baseline](https://github.com/lsst/throughputs/tree/master/baseline).  This information is copied from the System Engineering database.  More information can be found in the [REAMDE](https://github.com/lsst/throughputs/blob/master/baseline/README.md) file. In that directory you can find a graphical representation of the total throughput along with datafile representing each component and the total throughput for each element. The file representing each throughput curve is referenced below.
 
 [It looks like the README might be a bit out of date with the files.. We need more research then we can add more information to a detailed page for each]
 
