@@ -45,7 +45,7 @@ Go directly to: <br>
 
 ### System Throughputs
 
-All of the system throughputs are recorded in [baseline](https://github.com/lsst/throughputs/tree/master/baseline).  This information is copied from the System Engineering database.  More information can be found in the [REAMDE](https://github.com/lsst/throughputs/blob/master/baseline/README.md) file. In that directory you can find a graphical representation of the total throughput along with datafile representing each component and the total throughput for each element. The file representing each throughput curve is referenced below.
+All of the system throughputs are recorded in [baseline](https://github.com/lsst/throughputs/tree/master/baseline).  This information is copied from the System Engineering database.  More information can be found in the [REAMDE](https://github.com/lsst/throughputs/blob/master/baseline/README.md) file. In that directory you can find a graphical representation of the total throughput along with datafile representing each component and the total throughput. The file representing each throughput curve is referenced below.
 
 [It looks like the README might be a bit out of date with the files.. We need more research then we can add more information to a detailed page for each]
 
@@ -56,6 +56,7 @@ All of the system throughputs are recorded in [baseline](https://github.com/lsst
 | Filters | filter[u,g,r,i,z,y].dat | SysEngineering 1.1 | Filter throughput in each band (from manufacturer?)||
 | Mirrors| m[1,2,3].dat | SysEngineering 1.1 | Reflectivity curve for each mirror||
 | Atmosphere| atmosphere_std.dat <br>  atmosphere_10.dat| SysEngineering 1.1 |MODTRAN based standard US atmosphere with Aerosols added.| Both typical (standard) throughput with airmass X=1.2 and optimum X=1.0 files are provided |
+| Total | total[u,g,r,i,z,y].dat | SysEngineering 1.1 | The total throughput by band||
 
 [What about darkly.dat? Do we use this, now that we have the ESO model? Or is this used by OpSim?  Should we include it?]
 
