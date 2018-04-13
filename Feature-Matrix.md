@@ -58,7 +58,7 @@ All of the system throughputs are recorded in [baseline](https://github.com/lsst
 | Atmosphere| atmosphere_std.dat <br>  atmosphere_10.dat| SysEngineering 1.1 |MODTRAN based standard US atmosphere with Aerosols added.| Both typical (standard) throughput with airmass X=1.2 and optimum X=1.0 files are provided |
 | Total | total[u,g,r,i,z,y].dat | SysEngineering 1.1 | The total throughput by band||
 
-[What about darkly.dat? Do we use this, now that we have the ESO model? Or is this used by OpSim?  Should we include it?]
+[What about darsky.dat? Do we use this, now that we have the ESO model? Or is this used by OpSim?  Should we include it?  What is hardware[u,g,r,i,z,y].dat?]
 
 ### Atmospheric model
 
