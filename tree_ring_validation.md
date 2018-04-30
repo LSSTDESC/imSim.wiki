@@ -13,6 +13,8 @@ See recent talk by Craig Lage [here](https://confluence.slac.stanford.edu/displa
 ## Data Provenance: 
 Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun Park on ????.  (Need more details here).
 
+Data can be found XXX (here... we need to organize all of the input somewhere. E-traveler?)
+
 Sensors include:
 1. ITL-017
 2. ITL-098
