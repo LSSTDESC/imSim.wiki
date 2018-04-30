@@ -1,16 +1,19 @@
 # Effect: Tree rings
+
 During the growing of silicon boules the doping percentage can vary over time building "tree-ring" like structure in doping concentration. Much like a n-p junction, the gradient in doping establishes a static lateral electric field causing electrons to drift laterally into adjacent pixels while traveling through the silicon bulk.
 
-For introduction see [Need Link](blank)
+For a more thorough introduction see [Need Link](blank)
 
 ## Contact person(s) if any:
-Craig Lage, Mike Jarvis
+Craig Lage, Mike Jarvis, Andrei Nomerotski
 
 ## Reference Material
-See talk by Craig Lage [here](https://confluence.slac.stanford.edu/display/LSSTDESC/January+-+June+2018)
+See recent talk by Craig Lage [here](https://confluence.slac.stanford.edu/display/LSSTDESC/January+-+June+2018)
 
 ## Data Provenance: 
-Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun Park on ????. Sensors include:
+Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun Park on ????.  (Need more details here).
+
+Sensors include:
 1. ITL-017
 2. ITL-098
 3. ITL-206
@@ -20,14 +23,17 @@ Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun 
 
 (note disagreement with summary numbers above)
 
-
 ## Model Details
 
-It is noticed in the data that the tree ring amplitude increase as moving away from the center. The relationship can be parameterized to a A+B*r^4 model.  The tree rings can not be represented by single sinusoid. Measured spectral power is shown below:
+It is noticed in the data that the tree ring amplitude increase as moving away from the center. The relationship can be parameterized to a A+B*r^4 model.  This effect is shown along with a fitted line to the function for the six sensors in a figure below.
 
-/Users/walter/Desktop/Screen Shot 2018-03-26 at 12.33.53 AM.png (hmm! Looks like I need to put these in a repo first!)
+![BNL Tree ring area](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-rings/BNL-Treering-area.png)
 
-Based on the Fourier transform of the data, draw a range of frequencies (20 total). 75% have a spatial frequency drawn from a Gaussian with a mean of 60 pixels and a sigma of 10 pixels. 25% have a spatial frequency drawn from a Gaussian with a mean of 35 pixels and a sigma of 10 pixels.  Each frequency is also given a random phase.
+The tree rings are not be represented well by single sinusoid. The measured spectral power from the BNL data is also shown below:
+
+![BNL Tree FFT](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-rings/BNL-Treering-spectral-power.png)
+
+Based on the Fourier transform of the data, a range of frequencies (20 total) are drawn to represent the doping variation function. Based on the observed FFT, 75% have a spatial frequency drawn from a Gaussian with a mean of 60 pixels and a sigma of 10 pixels. 25% have a spatial frequency drawn from a Gaussian with a mean of 35 pixels and a sigma of 10 pixels.  Each frequency in the model is also given a random phase.
 
 ## Validation Criteria
 
@@ -35,7 +41,7 @@ Area deviations and pixel shifts between the data and several simulated tree rin
 
 ## Validation Results
 
-Current image (need to learn how to insert image!) show qualitative approval.
+Current image (need to learn how to insert image!) show qualitative agreement.
 
 ## Relevant Project Team for input if any: 
 Camera
