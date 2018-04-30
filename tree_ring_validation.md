@@ -25,15 +25,15 @@ Sensors include:
 
 ## Model Details
 
-It is noticed in the data that the tree ring amplitude increase as moving away from the center. The relationship can be parameterized to a A+B*r^4 model.  This effect is shown along with a fitted line to the function for the six sensors in a figure below.
+It is noticed in the data that the tree ring amplitude increase as moving away from the center. The relationship can be parameterized to a A+B*r^4 model.  This effect is shown along with a fitted line to the function for the six sensors in a figure below. Note that there is a wide variation in the magnitude of the tree-ring area distortions (more quantitative description here).
 
 ![BNL Tree ring area](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-rings/BNL-Treering-area.png)
 
-The tree rings are not be represented well by single sinusoid. The measured spectral power from the BNL data is also shown below:
+The tree rings are not be represented well by single sinusoid. The measured spectral power from the BNL data is shown below:
 
 ![BNL Tree FFT](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-rings/BNL-Treering-spectral-power.png)
 
-Based on the Fourier transform of the data, a range of frequencies (20 total) are drawn to represent the doping variation function. Based on the observed FFT, 75% have a spatial frequency drawn from a Gaussian with a mean of 60 pixels and a sigma of 10 pixels. 25% have a spatial frequency drawn from a Gaussian with a mean of 35 pixels and a sigma of 10 pixels.  Each frequency in the model is also given a random phase.
+Based on the Fourier transform of this data, a range of frequencies (20 total) are randomly drawn to represent the doping variation function. Based on the observed FFT, 75% have a spatial frequency drawn from a Gaussian with a mean of 60 pixels and a sigma of 10 pixels. 25% have a spatial frequency drawn from a Gaussian with a mean of 35 pixels and a sigma of 10 pixels.  Each frequency in the model is also given a random phase.
 
 ## Validation Criteria
 
@@ -41,7 +41,7 @@ Area deviations and pixel shifts between the data and several simulated tree rin
 
 ## Validation Results
 
-Current image (need to learn how to insert image!) show qualitative agreement.
+Current images (which image should we use here?) show qualitative agreement.
 
 ## Relevant Project Team for input if any: 
 Camera
