@@ -5,7 +5,7 @@ During the growing of silicon boules the doping percentage can vary over time bu
 For a more thorough introduction see [Need Link](blank)
 
 ## Contact person(s) if any:
-Craig Lage, Mike Jarvis, Andrei Nomerotski
+Craig Lage, Mike Jarvis, Andrei Nomerotski/SAWG
 
 ## Reference Material
 See recent talk by Craig Lage [here](https://confluence.slac.stanford.edu/display/LSSTDESC/January+-+June+2018)
