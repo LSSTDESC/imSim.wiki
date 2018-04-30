@@ -31,7 +31,7 @@ It is noticed in the data that the tree ring amplitude increase as moving away f
 
 ![BNL Tree ring area](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-rings/BNL-Treering-area.png)
 
-The tree rings are not be represented well by single sinusoid. The measured spectral power from the BNL data is shown below:
+The tree rings do not seem to be represented well by single sinusoid. The measured spectral power from the BNL data is shown below:
 
 ![BNL Tree FFT](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-rings/BNL-Treering-spectral-power.png)
 
