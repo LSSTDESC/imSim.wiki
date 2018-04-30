@@ -26,8 +26,8 @@ Go directly to: <br>
 
 | Effect | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
 | -------| ---------------| ----------------- | ----------- | ------------------ |
-| Brighter Fatter  | GalSim Feature (link) | BF slopes measured on TS-X See LCA-XXX| GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link| | 
-| Tree Rings | tree_rings.py|  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | Page: [link](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation) <br> Two amplitude levels used to simulate hybrid focal plane. |
+| Brighter Fatter  | GalSim Feature (link) | BF slopes measured on TS-X See LCA-XXX| GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link| Page: [link](https://github.com/LSSTDESC/imSim/wiki/brighter_fatter_validation) <br> The solution to a full electrostatic solver interpolates distorted pixel boundaries as function of pixel level. These boundaries are used as the sensor is being filled with electrons. | 
+| Tree Rings | tree_rings.py|  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | Page: [link](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation) <br> TA set of 20 frequencies and an amplitude that increases as the fourth power of the radius are used to generate doping-induced area distortions. A set of two amplitude levels are used to simulate a hybrid focal plane. |
 | CTE  |camera_readout.py| | | | |
 | Noise Rate | camera_readout.py| | | | Noise rate is YYY|
 | Xtalk | camera_readout.py | Currently Unknown | | xtalk values come from a PhoSim segmentation.txt. A notebook for parsing the file can be found [here](https://github.com/LSSTDESC/DC2_Repo/blob/master/Notebooks/PhoSim%20Instrumental%20Configuration.ipynb).  The values used by imSim are a local copy.|
