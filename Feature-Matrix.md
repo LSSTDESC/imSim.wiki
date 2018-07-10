@@ -20,7 +20,7 @@ Include Introductory text
 and link it to the effect in the last column.
 
 Go directly to: <br>
-[Sensor Effects](#sensor-effects) - [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospeheric-model) - [Sky Model](#sky-model) - [Optical Model](#optical-model) - [Calibration Products](#calibration-products)
+[Sensor Effects](#sensor-effects) - [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) - [Optical Model](#optical-model) - [Calibration Products](#calibration-products)
 
 ### Sensor Effects
 
