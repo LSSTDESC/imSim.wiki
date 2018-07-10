@@ -29,7 +29,7 @@ Sensors include:
 
 It is noticed in the data that the tree ring amplitude increase as moving away from the center. The relationship can be parameterized to a A+B*r^4 model.  This effect is shown along with a fitted line to the function for the six sensors in a figure below. Note that there is a wide variation in the magnitude of the tree-ring area distortions (more quantitative description here).
 
-![BNL Tree ring area](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-ringßs/BNL-Treering-area.png)
+![BNL Tree ring area](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-rings/BNL-Treering-area.png)
 
 [[/images/validation/tree-rings/BNL-Treering-area.png|BNL Tree ring area]]
 
