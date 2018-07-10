@@ -3,30 +3,30 @@ This summary table should give a high level overview of effects.  For detailed i
 To add a validation page to an effect you can make a new page using this template for your text. See the [Tree Ring Page](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation) for an example.
 
 ```
-# Effect: 
+# Effect:
 
 Include Introductory text
 
 ## Contact person(s) if any:
 ## Reference Material:
-## Data Provenance: 
+## Data Provenance:
 ## Model Details:
 ## Validation Criteria:
 ## Validation Results:
-## Relevant Project Team for input if any: 
+## Relevant Project Team for input if any:
 ## Release and approval log:
 ```
 
 and link it to the effect in the last column.
 
-Go directly to: <br> 
+Go directly to: <br>
 [Sensor Effects](#sensor-effects) - [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospeheric-model) - [Sky Model](#sky-model) - [Optical Model](#optical-model) - [Calibration Products](#calibration-products)
 
 ### Sensor Effects
 
 | Effect | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
 | -------| ---------------| ----------------- | ----------- | ------------------ |
-| Brighter Fatter  | GalSim Feature (link) | BF slopes measured on TS-X See LCA-XXX| GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link| Page: [link](https://github.com/LSSTDESC/imSim/wiki/brighter_fatter_validation) <br> The solution to a full electrostatic solver interpolates distorted pixel boundaries as function of pixel level. These boundaries are used as the sensor is being filled with electrons. | 
+| Brighter Fatter  | GalSim Feature (link) | BF slopes measured on TS-X See LCA-XXX| GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link| Page: [link](https://github.com/LSSTDESC/imSim/wiki/brighter_fatter_validation) <br> The solution to a full electrostatic solver interpolates distorted pixel boundaries as function of pixel level. These boundaries are used as the sensor is being filled with electrons. |
 | Tree Rings | tree_rings.py|  Data Taken at BNL on sensor XXX. 4 Sets of treerings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | Page: [link](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation) <br> TA set of 20 frequencies and an amplitude that increases as the fourth power of the radius are used to generate doping-induced area distortions. A set of two amplitude levels are used to simulate a hybrid focal plane. |
 | CTE  |camera_readout.py| | | | |
 | Noise Rate | camera_readout.py| | | | Noise rate is YYY|
