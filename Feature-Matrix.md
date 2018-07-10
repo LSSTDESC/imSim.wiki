@@ -34,7 +34,7 @@ Go directly to: <br>
 | Xtalk | camera_readout.py | Currently Unknown | | xtalk values come from a PhoSim segmentation.txt. A notebook for parsing the file can be found [here](https://github.com/LSSTDESC/DC2_Repo/blob/master/Notebooks/PhoSim%20Instrumental%20Configuration.ipynb).  The values used by imSim are a local copy.|
 | Hot Pixels/Rows  | See Note | | | We will mask locations without actually simulating them.|
 | Fringing         | Not yet | | | Some formalism and a standalone simulation [here](https://confluence.slac.stanford.edu/pages/viewpage.action?pageId=215845587). The hooks to implement code for this in exist now in the GalSim API (more info needed) |
-| Cosmic Rays      | cosmic_rays.py <br> Approximately 10K cosmic rays which are randomly addd to the exposures can be be found in cosmic_ray_catalog.fits.gz|Template data taken from ITL test stands at UofA.| | We should normalize to mountain level. |
+| Cosmic Rays      | cosmic_rays.py <br> Approximately 10K cosmic rays which are randomly addd to the exposures can be be found in cosmic_ray_catalog .fits.gz|Template data taken from ITL test stands at UofA.| | We should normalize to mountain level. |
 | Edge rolloff     | Not yet | | | |
 | Bleeding         | Not yet | Test stand at Davis. Specialized bleed run. | |Current tests are exploring behavior at the midline for ITL and E2V sensors |
 
