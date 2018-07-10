@@ -33,7 +33,7 @@ It is noticed in the data that the tree ring amplitude increase as moving away f
 
 The tree rings do not seem to be represented well by single sinusoid. The measured spectral power from the BNL data is shown below:
 
-![BNL Tree FFT](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-rings/BNL-Treering-spectral-power.png)
+[[/images/validation/tree-rings/BNL-Treering-spectral-power.png|[BNL Tree FFT]]
 
 Based on the Fourier transform of this data, a range of frequencies (20 total) are randomly drawn to represent the doping variation function. Based on the observed FFT, 75% have a spatial frequency drawn from a Gaussian with a mean of 60 pixels and a sigma of 10 pixels. 25% have a spatial frequency drawn from a Gaussian with a mean of 35 pixels and a sigma of 10 pixels.  Each frequency in the model is also given a random phase.
 
