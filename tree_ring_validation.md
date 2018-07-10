@@ -10,7 +10,7 @@ Craig Lage, Mike Jarvis, Andrei Nomerotski/SAWG
 ## Reference Material
 See recent talk by Craig Lage [here](https://confluence.slac.stanford.edu/display/LSSTDESC/January+-+June+2018)
 
-## Data Provenance: 
+## Data Provenance:
 Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun Park on ????.  (Need more details here).
 
 Data can be found XXX (here... we need to organize all of the input somewhere. E-traveler?)
@@ -21,7 +21,7 @@ Sensors include:
 3. ITL-206
 4. ITL-283
 5. ITL-350
-6. E2V-260 
+6. E2V-260
 
 (note disagreement with summary numbers above)
 
@@ -29,7 +29,10 @@ Sensors include:
 
 It is noticed in the data that the tree ring amplitude increase as moving away from the center. The relationship can be parameterized to a A+B*r^4 model.  This effect is shown along with a fitted line to the function for the six sensors in a figure below. Note that there is a wide variation in the magnitude of the tree-ring area distortions (more quantitative description here).
 
-![BNL Tree ring area](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-rings/BNL-Treering-area.png)
+![BNL Tree ring area](https://github.com/LSSTDESC/imSim/blob/master/validation/tree-ringßs/BNL-Treering-area.png)
+
+[[/images/validation/tree-rings/BNL-Treering-area.png|BNL Tree ring area]]
+
 
 The tree rings do not seem to be represented well by single sinusoid. The measured spectral power from the BNL data is shown below:
 
@@ -45,7 +48,7 @@ Area deviations and pixel shifts between the data and several simulated tree rin
 
 Current images (which image should we use here?) show qualitative agreement.
 
-## Relevant Project Team for input if any: 
+## Relevant Project Team for input if any:
 Camera
 
 ## Release and approval log:
