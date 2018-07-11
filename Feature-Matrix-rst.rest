@@ -21,9 +21,9 @@ Include Introductory text
 and link it to the effect in the last column.
 
 Go directly to: <br>
-sensor_table_- [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) -  optical_model_table_ - [Calibration Products](#calibration-products)
+sensor-table_ - [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) -  optical-model-table_ - [Calibration Products](#calibration-products)
 
-.. _sensor_table:
+.. _sensor-table:
 
 .. list-table:: Sensor Effects
    :widths: 10 10 10 15 15
@@ -141,7 +141,7 @@ All of the system throughputs are recorded in [baseline](https://github.com/lsst
 | Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
 | -------- | ------------   | ----------------- | ----------- | ----------------------- |
 
-.. _optical_model_table:
+.. _optical-model-table:
 
 ### Optical model
 
