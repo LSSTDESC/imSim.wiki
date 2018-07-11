@@ -38,18 +38,66 @@ Go directly to: <br>
      - `Page link <https://github.com/LSSTDESC/imSim/wiki/brighter_fatter_validation>`_
        The solution to a full electrostatic solver interpolates distorted pixel boundaries as
        function of pixel level. These boundaries are used as the sensor is being filled with electrons.
-
-
-| Diffusion | GalSim Feature (link) | Diffusion Parameters measured with Fe55| GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link| Page: [link](https://github.com/LSSTDESC/imSim/wiki/diffusion_validation) <br> The electrostatic solver used for the brighter-fatter effect models both diffusion and the brighter fatter effect simultaneously.|
-| Tree Rings | tree_rings.py|  Data Taken at BNL on sensor XXX. 4 Sets of tree-rings can be found here.|    FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX. | Page: [link](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation) <br> TA set of 20 frequencies and an amplitude that increases as the fourth power of the radius are used to generate doping-induced area distortions. A set of two amplitude levels are used to simulate a hybrid focal plane. |
-| CTE  |camera_readout.py| | | | |
-| Noise Rate | camera_readout.py| | | | Noise rate is YYY|
-| Xtalk | camera_readout.py | Currently Unknown | | xtalk values come from a PhoSim segmentation.txt. A notebook for parsing the file can be found [here](https://github.com/LSSTDESC/DC2_Repo/blob/master/Notebooks/PhoSim%20Instrumental%20Configuration.ipynb).  The values used by imSim are a local copy.|
-| Hot Pixels/Rows  | See Note | | | We will mask locations without actually simulating them.|
-| Fringing         | Not yet | | | Some formalism and a standalone simulation [here](https://confluence.slac.stanford.edu/pages/viewpage.action?pageId=215845587). The hooks to implement code for this in exist now in the GalSim API (more info needed) |
-| Cosmic Rays      | cosmic_rays.py <br> Approximately 10K cosmic rays which are randomly addd to the exposures can be be found in cosmic_ray_catalog .fits.gz|Template data taken from ITL test stands at UofA.| | We should normalize to mountain level. |
-| Edge rolloff     | Not yet | | | |
-| Bleeding         | Not yet | Test stand at Davis. Specialized bleed run. | |Current tests are exploring behavior at the midline for ITL and E2V sensors |
+   * - Diffusion
+     - GalSim Feature (link)
+     - Diffusion Parameters measured with Fe55
+     - GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link
+     - `Page link <https://github.com/LSSTDESC/imSim/wiki/diffusion_validation)`_
+        The electrostatic solver used for the brighter-fatter effect models both
+        diffusion and the brighter fatter effect simultaneously.
+   * - Tree Rings
+     - tree_rings.py
+     - Data Taken at BNL on sensor XXX. 4 Sets of tree-rings can be found here.
+     - FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX.
+     - `Page link <https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation>
+        A set of 20 frequencies and an amplitude that increases as the fourth power of the
+        radius are used to generate doping-induced area distortions.
+        A set of two amplitude levels are used to simulate a hybrid focal plane.
+    * - CTE
+      - camera_readout.py
+      -
+      -
+      -
+    * - Noise Rate
+      - camera_readout.py
+      -
+      -
+      - Noise rate is YYY
+    * - Xtalk
+      - camera_readout.py
+      - Currently Unknown
+      -
+      - Currently xtalk values come from a PhoSim segmentation.txt. A notebook for
+        parsing the file can be found `here <https://github.com/LSSTDESC/DC2_Repo/blob/master/Notebooks/PhoSim%20Instrumental%20Configuration.ipynb>_.
+        The values used by imSim are a local copy.
+    * - Hot Pixels/Rows
+      - See Note
+      -
+      -
+      - We will mask locations without actually simulating them.
+    * - Fringing
+      - Not yet
+      -
+      -
+      - Some formalism and a standalone simulation
+        'here <https://confluence.slac.stanford.edu/pages/viewpage.action?pageId=215845587>'_'.
+        The hooks to implement code for this in exist now in the GalSim API (more info needed)
+    * - Cosmic Rays
+      - cosmic_rays.py - Approximately 10K cosmic rays which are randomly addd to
+        the exposures can be be found in cosmic_ray_catalog.fits.gz
+      - Template data taken from ITL test stands at UofA.
+      -
+      - We should normalize to mountain level.
+    * - Edge rolloff
+      - Not yet
+      -
+      -
+      -
+  * - Bleeding
+    - Not yet
+    - Test stand at Davis. Specialized bleed run.
+    -
+    - Current tests are exploring behavior at the midline for ITL and E2V sensors
 
 ### Sky Model
 
