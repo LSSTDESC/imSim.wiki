@@ -27,6 +27,10 @@ Go directly to: <br>
 Sensor Table
 ------------
 
+This table is a list of current and not yet implemented sensor effects in imSim along with
+pointers to the techniques used to implement them and the internal validation tests that
+have been peformed.
+
 .. list-table:: Sensor Effects
    :widths: 10 10 10 15 15
    :header-rows: 1
@@ -115,11 +119,30 @@ Sensor Table
      -
      - Current tests are exploring behavior at the midline for ITL and E2V sensors
 
-### Sky Model
+Sky Model
+-------------
 
-| Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
-| -------- | ------------   | ----------------- | ----------- | ----------------------- |
-| Sky Background| LSST eups package [git repo](https://github.com/lsst/sims_skybrightness) | Based on [ESO sky brightness model](http://www.eso.org/observing/etc/bin/gen/form?INS.MODE=swspectr+INS.NAME=SKYCALC) and all sky camera data from LSST site for twilight sky. | The model includes light from twilight (scattered sunlight), zodiacal light (scattered sunlight from SS dust), scattered moonlight, airglow, and emission lines from the upper and lower atmosphere. The model can return SEDs or magnitude per sq arcsec in LSST filters.  | Validation plots in the [SPIE paper](https://ui.adsabs.harvard.edu/#abs/2016SPIE.9910E..1AY/abstract). Note the model does not include any "weather" (e.g., clouds, variable OH emission). There is an option to change the solar activity, which scales the airglow component. |
+.. list-table:: Sky Model
+   :widths: 10 10 10 15 15
+   :header-rows: 1
+
+   * - Effect
+     - Implementation
+     - Data / Model Source
+     - Short description
+     - Validation Page and Notebooks
+
+   * - Sky Background
+     - LSST eups package `git repo <https://github.com/lsst/sims_skybrightness>`_
+     - Based on the `ESO sky brightness model <http://www.eso.org/observing/etc/bin/gen/form?INS.MODE=swspectr+INS.NAME=SKYCALC>`_
+       and all-sky camera data from LSST site for twilight sky.
+     - The model includes light from twilight (scattered sunlight), zodiacal light
+       (scattered sunlight from SS dust), scattered moonlight, airglow, and emission lines
+       from the upper and lower atmosphere. The model can return SEDs or
+       magnitude per sq arcsec in LSST filters.
+     - Validation plots can be found in the `SPIE paper <https://ui.adsabs.harvard.edu/#abs/2016SPIE.9910E..1AY/abstract>`_.
+       Note the model does not include any "weather" (e.g., clouds, variable OH emission).
+       There is an option to change the solar activity, which scales the airglow component.
 
 ### System Throughputs
 
