@@ -21,7 +21,7 @@ Include Introductory text
 and link it to the effect in the last column.
 
 Go directly to: <br>
-`Sensor Effects sensor_table`_- [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) -  `Optical Model optical_model_table`_ - [Calibration Products](#calibration-products)
+sensor_table_- [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) -  optical_model_table_ - [Calibration Products](#calibration-products)
 
 .. _sensor_table:
 
