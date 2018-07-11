@@ -1,3 +1,6 @@
+.. Note this page is in restructuredText (not Markdown). This is to make it easier to deal with the 
+.. the complicated tables.  Don't panic.  Just follow the pattern you see if you make any changes.
+
 This summary table should give a high level overview of effects.  For detailed information please make/link to a subpage or appropriate reference.
 
 To add a validation page to an effect you can make a new page using this template for your text.
