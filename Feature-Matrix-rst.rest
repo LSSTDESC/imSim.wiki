@@ -1,8 +1,9 @@
 This summary table should give a high level overview of effects.  For detailed information please make/link to a subpage or appropriate reference.
 
-To add a validation page to an effect you can make a new page using this template for your text. See the [Tree Ring Page](https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation) for an example.
+To add a validation page to an effect you can make a new page using this template for your text.
+See the `Tree Ring Page <https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation>'_ for an example.
 
-```
+``
 # Effect:
 
 Include Introductory text
@@ -15,12 +16,14 @@ Include Introductory text
 ## Validation Results:
 ## Relevant Project Team for input if any:
 ## Release and approval log:
-```
+``
 
 and link it to the effect in the last column.
 
 Go directly to: <br>
-[Sensor Effects](#sensor-effects) - [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) - [Optical Model](#optical-model) - [Calibration Products](#calibration-products)
+`Sensor Effects sensor_table`_- [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) - [Optical Model](#optical-model) - [Calibration Products](#calibration-products)
+
+.. _sensor_table:
 
 .. list-table:: Sensor Effects
    :widths: 10 10 10 15 15
