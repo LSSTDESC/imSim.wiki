@@ -20,6 +20,8 @@ Include Introductory text
 
 and link it to the effect in the last column.
 
+I want to go to :ref:`Sensor Table <sensor-table>`
+
 Go directly to: <br>
 `Sensor Table <sensor-table>`_ - [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) -  `Optical Table <optical-model-table>`_ - [Calibration Products](#calibration-products)
 
