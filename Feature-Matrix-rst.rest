@@ -22,7 +22,7 @@ and link it to the effect in the last column.
 
 
 Go directly to: <br>
-`Sensor Table <Sensor Table_>`_ - [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) -  `Optical<optical-model-table_>`_ - [Calibration Products](#calibration-products)
+`Sensor Table <Sensor Table_>`_ - [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) -  chris_ - [Calibration Products](#calibration-products)
 
 Sensor Table
 ============
@@ -143,7 +143,7 @@ All of the system throughputs are recorded in [baseline](https://github.com/lsst
 | Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
 | -------- | ------------   | ----------------- | ----------- | ----------------------- |
 
-.. _optical-model-table:
+.. _chris:
 
 ### Optical model
 
