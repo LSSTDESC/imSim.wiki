@@ -121,6 +121,8 @@ have been peformed.
 
 Sky Model
 -------------
+imSim uses the project sky model. It is located in the sims stack and called
+sims_skybrightness.
 
 .. list-table:: Sky Model
    :widths: 10 10 10 15 15
@@ -144,39 +146,120 @@ Sky Model
        Note the model does not include any "weather" (e.g., clouds, variable OH emission).
        There is an option to change the solar activity, which scales the airglow component.
 
-### System Throughputs
+System Throughputs
+-------------------
 
-All of the system throughputs are recorded in [baseline](https://github.com/lsst/throughputs/tree/master/baseline).  This information is copied from the System Engineering database.  More information can be found in the [REAMDE](https://github.com/lsst/throughputs/blob/master/baseline/README.md) file. In that directory you can find a graphical representation of the total throughput along with datafile representing each component and the total throughput. The file representing each throughput curve is referenced below.
+All of the system throughputs are recorded in
+`baseline <https://github.com/lsst/throughputs/tree/master/baseline>`_.
+This information is copied from the System Engineering database.  More information can be
+found in the `REAMDE <https://github.com/lsst/throughputs/blob/master/baseline/README.md>`_ file.
+In that directory you can find a graphical representation of the total throughput along with datafile
+representing each component and the total throughput. The file representing each throughput curve is
+referenced below. [It looks like the README might be a bit out of date with the files..
+We need more research then we can add more information to a detailed page for each]
 
-[It looks like the README might be a bit out of date with the files.. We need more research then we can add more information to a detailed page for each]
+.. list-table:: Sky Model
+   :widths: 10 10 10 15 15
+   :header-rows: 1
 
-| Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
-| -------- | ------------   | ----------------- | ----------- | ----------------------- |
-| Camera QE and AR  | detector.dat | SysEngineering 1.1 | Expected response (QE response + AR coatings) of the CCDs provided by each of the two vendors under consideration. | We expect a merge from the SysEng database very soon.|
-| Lens | lens[1,2,3].dat | SysEngineering 1.1 | Combination of fused silicon and BroadBand AntiReflective (BBAR) coatings| |
-| Filters | filter[u,g,r,i,z,y].dat | SysEngineering 1.1 | Filter throughput in each band (from manufacturer?)||
-| Mirrors| m[1,2,3].dat | SysEngineering 1.1 | Reflectivity curve for each mirror||
-| Atmosphere| atmosphere_std.dat <br>  atmosphere_10.dat| SysEngineering 1.1 |MODTRAN based standard US atmosphere with Aerosols added.| Both typical (standard) throughput with airmass X=1.2 and optimum X=1.0 files are provided |
-| Total | total[u,g,r,i,z,y].dat | SysEngineering 1.1 | The total throughput by band||
+   * - Effect
+     - Implementation
+     - Data / Model Source
+     - Short description
+     - Validation Page and Notebooks
 
-[What about darsky.dat? Do we use this, now that we have the ESO model? Or is this used by OpSim?  Should we include it?  What is hardware[u,g,r,i,z,y].dat?]
+   * - Camera QE and AR
+     - detector.dat
+     - SysEngineering 1.1
+     - Expected response (QE response + AR coatings) of the CCDs provided by each of the two
+       vendors under consideration.
+     - We expect a merge from the SysEng database very soon.
 
-### Atmospheric model
+   * - Lens
+     - lens[1,2,3].dat
+     - SysEngineering 1.1
+     - Combination of fused silicon and BroadBand AntiReflective (BBAR) coatings
+     -
 
-| Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
-| -------- | ------------   | ----------------- | ----------- | ----------------------- |
+   * - Filters
+     - filter[u,g,r,i,z,y].dat
+     - SysEngineering 1.1
+     - Filter throughput in each band (from manufacturer?)
+     -
 
-.. _chris:
+   * - Mirrors
+     - m[1,2,3].dat
+     - SysEngineering 1.1
+     - Reflectivity curve for each mirror
+     -
 
-### Optical model
+   * - Atmosphere
+     - atmosphere_std.dat and atmosphere_10.dat
+     - SysEngineering 1.1
+     - MODTRAN based standard US atmosphere with Aerosols added.
+     - Both typical (standard) throughput with airmass X=1.2 and optimum X=1.0 files are provided
 
-| Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
-| -------- | ------------   | ----------------- | ----------- | ----------------------- |
-| Vignetting  | Not yet| | | |
-| Ghosts  | Not currently possible| | | There is currently no optical ray trace|
-| Abberated optics  | in PR |   Sensitivity matrix from LSST SE LCA-XXX                |    Difference from AO corrected mean represented as a sum of zernikes contributing a phase screen.               |  |
+   * - Total
+     - total[u,g,r,i,z,y].dat
+     - SysEngineering 1.1
+     - The total throughput by band
+     -
 
-### Calibration Products
+[What about darsky.dat? Do we use this, now that we have the ESO model?
+Or is this used by OpSim?  Should we include it?  What is hardware[u,g,r,i,z,y].dat?]
 
-| Effect   | Implementation | Data/Model Source | Short desc. | Validation Page & Notes |
-| -------- | ------------   | ----------------- | ----------- | ----------------------- |
+Atmospheric model
+---------------------
+
+.. list-table:: Sky Model
+   :widths: 10 10 10 15 15
+   :header-rows: 1
+
+   * - Effect
+     - Implementation
+     - Data / Model Source
+     - Short description
+     - Validation Page and Notebooks
+
+Optical model
+--------------
+.. list-table:: Sky Model
+   :widths: 10 10 10 15 15
+   :header-rows: 1
+
+   * - Effect
+     - Implementation
+     - Data / Model Source
+     - Short description
+     - Validation Page and Notebooks
+
+   * - Vignetting
+     - Not yet
+     -
+     -
+     -
+
+   * - Ghosts
+     - Not currently possible
+     -
+     -
+     - There is currently no optical ray trace
+
+   * - Abberated optics
+     - Need description from Daniel
+     - Sensitivity matrix from LSST SE LCA-XXX
+     - Difference from AO corrected mean represented as a sum of zernikes contributing a phase screen.
+     -
+
+
+Calibration Products
+--------------------
+.. list-table:: Sky Model
+   :widths: 10 10 10 15 15
+   :header-rows: 1
+
+   * - Effect
+     - Implementation
+     - Data / Model Source
+     - Short description
+     - Validation Page and Notebooks
