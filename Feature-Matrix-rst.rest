@@ -23,7 +23,7 @@ Go directly to: <br>
 [Sensor Effects](#sensor-effects) - [Sky Model](#sky-model) - [System Throughputs](#system-throughputs) - [Atmospheric PSF Model](#atmospheric-model) - [Sky Model](#sky-model) - [Optical Model](#optical-model) - [Calibration Products](#calibration-products)
 
 .. list-table:: Sensor Effects
-   :widths: 15 15 15 15 15
+   :widths: 10 10 10 15 15
    :header-rows: 1
 
    * - Effect
