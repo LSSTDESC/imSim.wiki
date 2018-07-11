@@ -31,7 +31,7 @@ This table is a list of current and not yet implemented sensor effects in imSim 
 pointers to the techniques used to implement them and the internal validation tests that
 have been peformed.
 
-.. list-table:: Sensor Effects
+.. list-table::
    :widths: 10 10 10 15 15
    :header-rows: 1
 
@@ -124,7 +124,7 @@ Sky Model
 imSim uses the project sky model. It is located in the sims stack and called
 sims_skybrightness.
 
-.. list-table:: Sky Model
+.. list-table::
    :widths: 10 10 10 15 15
    :header-rows: 1
 
@@ -158,7 +158,7 @@ representing each component and the total throughput. The file representing each
 referenced below. [It looks like the README might be a bit out of date with the files..
 We need more research then we can add more information to a detailed page for each]
 
-.. list-table:: Sky Model
+.. list-table::
    :widths: 10 10 10 15 15
    :header-rows: 1
 
@@ -211,7 +211,7 @@ Or is this used by OpSim?  Should we include it?  What is hardware[u,g,r,i,z,y].
 Atmospheric model
 ---------------------
 
-.. list-table:: Sky Model
+.. list-table::
    :widths: 10 10 10 15 15
    :header-rows: 1
 
@@ -254,7 +254,7 @@ Optical model
 
 Calibration Products
 --------------------
-.. list-table:: Sky Model
+.. list-table::
    :widths: 10 10 10 15 15
    :header-rows: 1
 
