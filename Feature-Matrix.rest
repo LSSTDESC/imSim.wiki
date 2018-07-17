@@ -255,10 +255,10 @@ Optical model
      - There is currently no optical ray trace
 
    * - Abberated optics
-     - Need description from Daniel
+     - optical_system.py
      - Sensitivity matrix from LSST SE LCA-XXX
      - Difference from AO corrected mean represented as a sum of zernikes contributing a phase screen.
-     -
+     - `Page link <https://github.com/LSSTDESC/imSim/wiki/abberated_optics_validation>`_
 
 
 Calibration Products
