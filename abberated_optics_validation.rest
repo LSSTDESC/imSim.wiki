@@ -55,10 +55,10 @@ coordinates :math:`x`, :math:`y` in the focal plane of LSST and
 
 .. math::
 
-
    W(u, v, x, y)=\Sigma_ia_i(u,v)Z_i(x,y)
 
- Note that the coefficients :math:`a_i` are position dependent. Given an
+
+Note that the coefficients :math:`a_i` are position dependent. Given an
 arbitrary coordinate, we want to determine the corresponding set of
 Zernike coefficients. We can express these coefficients in terms of
 their nominal value :math:`n_i` and deviations from that nominal value
@@ -66,10 +66,10 @@ their nominal value :math:`n_i` and deviations from that nominal value
 
 .. math::
 
-
    W(u,v,x,y) = \Sigma_i (n_i(x,y) + \delta n_i(x,y)) Z_i(u,v)
 
- Since we are only considering slowly changing optical errors, in the
+
+Since we are only considering slowly changing optical errors, in the
 present context :math:`\delta n_i(u,v)` represents the residual
 aberrations from the closed loop system. Estimates for the nominal
 Zernike coefficients have been calculated by Aaron Roodman using Zemax.
@@ -92,7 +92,7 @@ are given by
 
    \delta \bar n = A \bar d
 
- The sensitivity matrix, and by extension δn, has been simulated for 35
+The sensitivity matrix, and by extension δn, has been simulated for 35
 positions in the LSST focal plane. The nominal Zernike coefficients at
 the same locations can be found by interpolating from the Zemax
 estimates. Summing these results together provides us with a spacial
