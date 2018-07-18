@@ -23,7 +23,7 @@ Notes on how to contribute more notebooks, and how the rendering is made, are at
        .. image:: https://github.com/LSSTDESC/DC2_Repo/blob/rendered/Notebooks/log/DC2_Reference_Catalog_Reader.svg
           :target: https://github.com/LSSTDESC/DC2_Repo/blob/rendered/Notebooks/log/DC2_Reference_Catalog_Reader.log
       
-      - `Anze Slosar <https://github.com/LSSTDESC/DC2_Repo/issues/new?body=@slosar>`_
+     - `Anze Slosar <https://github.com/LSSTDESC/DC2_Repo/issues/new?body=@slosar>`_
 
    * - DC2 Coadd Run1.1p GCR access HSC selection
      - Use the GCR to apply the HSC object selection cuts
