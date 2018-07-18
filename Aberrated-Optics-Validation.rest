@@ -10,7 +10,7 @@
 .. |bar_d| image:: https://latex.codecogs.com/svg.latex?\Large&space;\bar%20d
 
 Todo:
-  1. Add comments on verification
+   1. Add images for validation results
 
 Effect: Abberated Optics
 ========================
@@ -109,6 +109,11 @@ same as the first Equation above.
 
 Validation Criteria
 -------------------
+1. For zero deviations from the nominal state, the aberrated optics
+   model should return values in agreement with current Zemax estimates.
+
+2. Random samples of optical deviations should form a normal 
+   distribution centered on the average expected deviations
 
 Validation Results
 ------------------
