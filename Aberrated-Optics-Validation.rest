@@ -9,9 +9,6 @@
 .. |delta_n_i| image:: https://latex.codecogs.com/svg.latex?\Large&space;\delta\,n_i
 .. |bar_d| image:: https://latex.codecogs.com/svg.latex?\Large&space;\bar%20d
 
-Todo:
-   1. Add images for validation results
-
 Effect: Abberated Optics
 ========================
 
