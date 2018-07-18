@@ -7,6 +7,13 @@ This directory contains tutorial and demonstration notebooks convering how to ac
 See the index table below for links to the notebook code, and an auto-rendered view of the notebook with outputs.
 Notes on how to contribute more notebooks, and how the rendering is made, are at the bottom of the page.
 
+DC2 Notebooks
+=============
+
+This directory contains tutorial and demonstration notebooks convering how to access and use the DC2 datasets.
+See the index table below for links to the notebook code, and an auto-rendered view of the notebook with outputs.
+Notes on how to contribute more notebooks, and how the rendering is made, are at the bottom of the page.
+
 .. list-table::
    :widths: 10 20 10 10
    :header-rows: 1
@@ -19,7 +26,8 @@ Notes on how to contribute more notebooks, and how the rendering is made, are at
    * - DC2 Reference Catalog Reader
      - Simple example of reading the reference catalog
      - `ipynb <DC2%20Reference%20Catalog%20Reader.ipynb>`_,
-       `rendered <https://nbviewer.jupyter.org/github/LSSTDESC/DC2_Repo/blob/rendered/Notebooks/DC2_Reference_Catalog_Reader.nbconvert.ipynb>`_       
+       `rendered <https://nbviewer.jupyter.org/github/LSSTDESC/DC2_Repo/blob/rendered/Notebooks/DC2_Reference_Catalog_Reader.nbconvert.ipynb>`_
+       
        .. image:: https://github.com/LSSTDESC/DC2_Repo/blob/rendered/Notebooks/log/DC2_Reference_Catalog_Reader.svg
           :target: https://github.com/LSSTDESC/DC2_Repo/blob/rendered/Notebooks/log/DC2_Reference_Catalog_Reader.log
       
@@ -34,4 +42,3 @@ Notes on how to contribute more notebooks, and how the rendering is made, are at
           :target: https://github.com/LSSTDESC/DC2_Repo/blob/rendered/Notebooks/log/DC2_Coadd_Run1.1p_GCR_access_--_HSC_selection.log
        
      - `Yao-Yuan Mao <https://github.com/LSSTDESC/DC2_Repo/issues/new?body=@yymao>`_
-
