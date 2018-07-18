@@ -8,12 +8,9 @@
 .. |delta_n| image:: https://latex.codecogs.com/svg.latex?\Large&space;\delta\,n
 .. |delta_n_i| image:: https://latex.codecogs.com/svg.latex?\Large&space;\delta\,n_i
 .. |bar_d| image:: https://latex.codecogs.com/svg.latex?\Large&space;\bar%20d
-.. |delta_n_i(u,v)| image:: https://latex.codecogs.com/svg.latex?\Large&space;\delta\,n_i(u,\,v)
-.. |a(u,v)| image:: https://latex.codecogs.com/svg.latex?\Large&space;a(u,\,v)
 
 Todo:
-  1. Simplify model details
-  2. Add comments on verification
+  1. Add comments on verification
 
 Effect: Abberated Optics
 ========================
@@ -30,7 +27,7 @@ induced shifts and low spatial order surface errors for each optical
 element.
 
 In the ideal case the AOS would be able to remove all optical
-aberrations introduced by the LSST optics system. However, in practice
+aberrations introduced by the LSST optics system. However in practice
 there are small, residual deviations that contribute to the PSF. Our
 goal is to simulate these residual errors and determine the induced
 optical aberrations. At present, we restrict ourselves to considering
@@ -45,12 +42,12 @@ Daniel Perrefort, Aaron Roodman, Josh Meyers, Bo Xin
 Reference Material
 ------------------
 
-1. The aberrated optics modeled by ImSim is based on the adaptive optics
-   system as outlined in `Angeli, Xin et. al
+1. The aberrated optics modeled by ImSim is based on the LSST 
+   adaptive optics system (AOS) as outlined in `Angeli, Xin et. al
    2014 <https://www.spiedigitallibrary.org/conference-proceedings-of-spie/9150/1/Real-time-wavefront-control-system-for-the-Large-Synoptic-Survey/10.1117/12.2055390.short?SSO=1>`__
 2. A general overview on wavefront aberrations can be found in Aron
-   Roodman's `DE School
-   talk <http://www.lsst-desc.org/DEschool#roodman>`__ from 2016.
+   Roodman's `DE School talk <http://www.lsst-desc.org/DEschool#roodman>`__ 
+   from 2016.
 
 Data Provenance:
 ----------------
@@ -65,60 +62,50 @@ Model Details
 -------------
 
 Optical aberrations can be described by a superposition of Zernike
-Polynomials |Z_i|. These polynomials form a complete set of
-functions, each of which represents a unique optical aberration. For
-coordinates |(x,y)| in the focal plane of LSST and |(u,v)| in the
-exit pupil, we write this superposition as
+Polynomials |Z_i|. These polynomials form a complete set of functions,
+each of which represents a unique optical aberration. For coordinates
+|(x,y)| in the focal plane of LSST and |(u,v)| in the exit pupil, we
+write this superposition as
 
 .. image:: https://latex.codecogs.com/svg.latex?\Large&space;W(u,v,x,y)=\Sigma_i\,a_i(u,v)\,Z_i(x,y)
    :align: center
 |
 
 Note that the coefficients |a_i| are position dependent. Given an
-arbitrary coordinate, we want to determine the corresponding set of
-Zernike coefficients. We can express these coefficients in terms of
-their nominal value |n_i| and deviations from that nominal value
-|delta_n_i|.
+arbitrary coordinate, these coefficients provide a description of the
+strength and phase of each aberration introduced by the optics system.
+We can express these coefficients in terms of their nominal value |n_i|
+and deviations from that nominal value |delta_n_i|.
 
 .. image:: https://latex.codecogs.com/svg.latex?\Large&space;W(u,v,x,y)=\Sigma_i\,(n_i(x,y)\,+\,\delta\,n_i(x,y))\,Z_i(u,v)
    :align: center
 |
 
+The nominal Zernike coefficients are estimated using the Zemax model.
+These will differ slightly from the real LSST, however an “as-built”
+Zemax model will not be available  until closer to the completion of
+construction.
 
 Since we are only considering slowly changing optical errors, in the
-present context |delta_n_i(u,v)| represents the residual
-aberrations from the closed loop system. Estimates for the nominal
-Zernike coefficients have been calculated by Aaron Roodman using Zemax.
-This leaves us to determine the residual aberrations |delta_n_i|.
+present context |delta_n_i| represents the residual aberrations from
+the closed loop system. 
 
 The AOS consists of 50 degrees of freedom which are varied by the closed
-loop system. Using simulation results by Bo Xin, we create a set of 50
-normal distributions that describe the uncorrected deviations for each
-degree of freedom. From these distributions, we generate a random set of
-optical deviations that represent an independent state of the LSST
-optics system.
+loop system. Deviations in each degree of freedom are represented by a
+set of 50 normal distributions. From these distributions, the aberrated
+optics model generates a random set of optical deviations representing
+an independent state of the LSST optics system. These deviations are then
+mapped to the corresponding Zernike coefficients using the sensitivity
+matrix |A| outlined in `Angeli, Xin et. al
+2014 <https://www.spiedigitallibrary.org/conference-proceedings-of-spie/9150/1/Real-time-wavefront-control-system-for-the-Large-Synoptic-Survey/10.1117/12.2055390.short?SSO=1>`__
 
-In order to relate an optical state to the Zernike coefficients, we rely
-on a sensitivity matrix |A|. For a set of optical deviations
-|bar_d|, the corresponding deviations in the Zernike coefficients
-are given by
-
-.. image:: https://latex.codecogs.com/svg.latex?\Large&space;\delta\bar%20n=A\bar%20d
-   :align: center
-|
-
-The sensitivity matrix, and by extension |delta_n|, has been simulated for 35
-positions in the LSST focal plane. The nominal Zernike coefficients at
-the same locations can be found by interpolating from the Zemax
-estimates. Summing these results together provides us with a spacial
-sampling of the full Zernike coefficient |a(u,v)|.
-
-In order to determine |a(u,v)| at an arbitrary location, we
-perform a 2-D fit for each Zernike coefficient in position space. Since
-the Zernike polynomials are a complete set of functions in a circular
-aperture, we use a superposition of Zernike polynomials to perform this
-fit. Note that this superposition is not the same as the first Equation
-above.
+The sensitivity matrix, and by extension |delta_n|, has been simulated
+for 35 positions in the LSST focal plane. In order to determine |a_i| at
+an arbitrary location, we perform a 2-D fit for each Zernike coefficient
+in position space. Since the Zernike polynomials are a complete set of
+functions in a circular aperture, we use a superposition of Zernike
+polynomials to perform this fit. Note that this superposition is not the
+same as the first Equation above.
 
 Validation Criteria
 -------------------
