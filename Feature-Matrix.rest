@@ -53,12 +53,10 @@ have been peformed.
        function of pixel level. These boundaries are used as the sensor is being filled with electrons.
 
    * - Diffusion
-     - GalSim Feature (link)
-     - Diffusion Parameters measured with Fe55
-     - GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link
+     - GalSim Feature (sensor.py / Silicon.cpp)
+     - Diffusion Parameters estimated from first principles and validated with Fe55
+     - GalSim applies random Gaussian displacement for every photon using temperature and voltage dependent amplitude,  See page link
      - `Page link <https://github.com/LSSTDESC/imSim/wiki/diffusion_validation>`_
-       The electrostatic solver used for the brighter-fatter effect models both
-       diffusion and the brighter fatter effect simultaneously.
 
    * - Tree Rings
      - tree_rings.py
