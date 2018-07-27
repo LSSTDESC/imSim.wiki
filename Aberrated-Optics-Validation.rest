@@ -24,11 +24,11 @@ induced shifts and low spatial order surface errors for each optical
 element.
 
 In the ideal case the AOS would be able to remove all optical
-aberrations introduced by the LSST optics system. However in practice
+aberrations introduced by the LSST optics system. However, in practice
 there are small, residual deviations that contribute to the PSF. Our
 goal is to simulate these residual errors and determine the induced
 optical aberrations. At present, we restrict ourselves to considering
-errors left uncorrected by the closed loop control system. This does not
+errors left uncorrected by the closed-loop control system. This does not
 include errors introduced by noise in the closed loop corrections.
 
 Contact person(s) if any:
@@ -110,10 +110,36 @@ Validation Criteria
    model should return values in agreement with current Zemax estimates.
 
 2. Random samples of optical deviations should form a normal 
-   distribution centered on the average expected deviations
+   distribution centered on zero. This represents our expectation that the
+   optical system will (on average) oscillate around the nominal state.
+
+3. The PSF contribution due to the optical system should be physically reasonable
+   over a collection of random optical states.
 
 Validation Results
 ------------------
+
+Condition (1) is enforced by the ImSim test suite. Condition (2) passes as demonstrated
+in Figure 1 below.
+
+[[/images/validation/optical_aberrations/deviations.png|width=700px|DOF Deviations]]
+
+Figure 1: A set of 1000 perturbations in the LSST optical system that cause deviations from
+the nominal state (zero). Demonstrated for the first twelve optical degrees of freedom, these
+deviations are derived from a set of unique Gaussian distributions centered at zero. Units 
+vary depending on the degree of freedom.
+
+[[/images/validation/optical_aberrations/nominal_coeff.png|width=700px|Nominal Coefficients]]
+
+Figure 2: 
+
+[[/images/validation/optical_aberrations/total_coeff.png|width=700px|Total Coefficients]]
+
+Figure 3:
+
+[[/images/validation/optical_aberrations/zern_fit.png|width=700px|Zernike Fits]]
+
+Figure 4:
 
 Relevant Project Team for input if any:
 ---------------------------------------
