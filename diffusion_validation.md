@@ -27,7 +27,9 @@ The amount of diffusion to apply is defined in [GalSim:galsim/sensor.py](https:/
 diff_step = np.sqrt(2 * 0.026 * CCDTemperature / 298.0 / Vdiff) * SensorThickness
 ```
 
-This expression is [known](https://confluence.slac.stanford.edu/download/attachments/229017346/Karpov_Diffusion_in_Poisson_Simulator.pdf?version=1&modificationDate=1527604748000&api=v2) to underestimate the diffusion by ~2 times in respect to experimental data on Fe55 hits, so the use of an effective electron mass correction from [Green (1989)](https://doi.org/10.1063/1.345414) has been proposed by Craig Lage. However, as of Jul 20, 2018, this correction is still not incorporated into GalSim.
+It implements the diffusion model explained in detail in Appendix E of [this document](https://github.com/craiglagegit/Poisson_CCD22/raw/hole20/docs/BF_WP_11Nov16.pdf).
+
+This model is [known](https://confluence.slac.stanford.edu/download/attachments/229017346/Karpov_Diffusion_in_Poisson_Simulator.pdf?version=1&modificationDate=1527604748000&api=v2) to underestimate the diffusion by ~2 times in respect to experimental data on Fe55 hits, so the use of an effective electron mass correction from [Green (1989)](https://doi.org/10.1063/1.345414) has been proposed by Craig Lage. However, as of Jul 20, 2018, this correction is still not incorporated into GalSim.
 
 
 ## Validation Criteria:
