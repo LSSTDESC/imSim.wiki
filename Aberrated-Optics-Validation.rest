@@ -108,6 +108,7 @@ Validation Criteria
 -------------------
 1. For zero deviations from the nominal state, the aberrated optics
    model should return values in agreement with current Zemax estimates.
+   This condition is enforced in the ImSim test suite.
 
 2. Random samples of optical deviations should form a normal 
    distribution centered on zero. This represents our expectation that the
@@ -119,8 +120,11 @@ Validation Criteria
 Validation Results
 ------------------
 
-Condition (1) is enforced by the ImSim test suite. Condition (2) passes as demonstrated
-in Figure 1 below.
+Condition (2) is demonstrated for a subset of optical degrees of freedom in Figure 1.
+Figure 2 demonstrates the Zernike Coefficients corresponding to the LSST optical system's
+nominal state. Figures 3 and 4 demonstrate the Zernike coefficients derived for a
+random set of deviations in each degree of freedom, both sampled discreetly and
+fitted using a superposition of Zernike Polynomials.
 
 [[/images/validation/optical_aberrations/deviations.png|width=700px|DOF Deviations]]
 
@@ -131,15 +135,20 @@ vary depending on the degree of freedom.
 
 [[/images/validation/optical_aberrations/nominal_coeff.png|width=700px|Nominal Coefficients]]
 
-Figure 2: 
+Figure 2: A set of nominal Zernike Coefficients sampled for 35 locations in the exit pupil of LSST.
+These coefficients collectively represent the nominal state of the LSST optical system.
+Coefficients are shown in units of observed wavelength.
 
 [[/images/validation/optical_aberrations/total_coeff.png|width=700px|Total Coefficients]]
 
-Figure 3:
+Figure 3: A set of randomly generated Zernike Coefficients for 35 locations in the exit pupil of LSST.
+These coefficients include random deviations from the nominal state and represent a distinct state of
+the LSST optical system. Coefficients are shown in units of observed wavelength.
 
 [[/images/validation/optical_aberrations/zern_fit.png|width=700px|Zernike Fits]]
 
-Figure 4:
+Figure 4: A two dimensional fit of randomly generated Zernike Coefficients in the exit pupil of LSST.
+Coefficients are shown in units of observed wavelength.
 
 Relevant Project Team for input if any:
 ---------------------------------------
