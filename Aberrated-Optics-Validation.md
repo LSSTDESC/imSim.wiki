@@ -1,5 +1,4 @@
-Effect: Abberated Optics
-========================
+# Effect: Abberated Optics
 
 The LSST active optics system (AOS) is designed to minimize optical aberrations by modifying 
 the positions and surface figures of telescope components in real time. The LSST AOS is 
@@ -16,13 +15,11 @@ optical aberrations. At present, we restrict ourselves to considering errors lef
 the closed-loop control system. This does not include errors introduced by noise in the closed 
 loop corrections.
 
-Contact person(s) if any:
--------------------------
+## Contact person(s) if any:
 
 Daniel Perrefort, Aaron Roodman, Josh Meyers, Bo Xin
 
-Reference Material
-------------------
+## Reference Material
 
 1.  The aberrated optics modeled by ImSim is based on the LSST adaptive optics system  
     (AOS) as outlined in [Angeli, Xin et. al
@@ -30,8 +27,7 @@ Reference Material
 2.  A general overview on wavefront aberrations can be found in Aron
     Roodman's [DE School talk](http://www.lsst-desc.org/DEschool#roodman) from 2016.
 
-Data Provenance:
-----------------
+## Data Provenance:
 
 1.  Zemax estimates for the nominal state of the LSST optics system were provided by Aaron 
     Roodman
@@ -39,8 +35,7 @@ Data Provenance:
     2014](https://www.spiedigitallibrary.org/conference-proceedings-of-spie/9150/1/Real-time-wavefront-control-system-for-the-Large-Synoptic-Survey/10.1117/12.2055390.short?SSO=1)
     were provided by Bo Xin.
 
-Model Details
--------------
+## Model Details
 
 Optical aberrations can be described by a superposition of Zernike Polynomials 
 ![Z\_i](https://latex.codecogs.com/svg.latex?\Large&space;Z_i). These polynomials form a 
@@ -85,8 +80,9 @@ are a complete set of functions in a circular aperture, we use a superposition
 of Zernike polynomials to perform this fit. Note that this superposition is not the same as the 
 first Equation above.
 
-Validation Criteria
--------------------
+## Validation Criteria
+
+### Completed Checks
 
 1.  For zero deviations from the nominal state, the aberrated optics
     model should return values in agreement with current Zemax
@@ -95,11 +91,13 @@ Validation Criteria
     distribution centered on zero. This represents our expectation that
     the optical system will (on average) oscillate around the nominal
     state.
-3.  The PSF contribution due to the optical system should be physically
-    reasonable over a collection of random optical states.
 
-Validation Results
-------------------
+### Uncompleted Checks
+
+3.  The average PSF due strictly to the optical system should be 
+    physically reasonable over a large collection of random optical states.
+
+## Validation Results
 
 Condition (2) is demonstrated for a subset of optical degrees of freedom in Figure 1. Figure 2 
 demonstrates the Zernike Coefficients corresponding to the LSST optical system's nominal 
@@ -130,9 +128,3 @@ distinct state of the LSST optical system. Coefficients are shown in units of ob
 
 Figure 4: A two dimensional fit of randomly generated Zernike Coefficients in the exit pupil of 
 LSST. Coefficients are shown in units of observed wavelength.
-
-Relevant Project Team for input if any:
----------------------------------------
-
-Release and approval log:
--------------------------
