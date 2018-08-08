@@ -34,7 +34,7 @@ It implemented the diffusion model explained in detail in Appendix E of [this do
 
 This model is [known](https://confluence.slac.stanford.edu/download/attachments/229017346/Karpov_Diffusion_in_Poisson_Simulator.pdf?version=1&modificationDate=1527604748000&api=v2) to underestimate the diffusion by ~2 times in respect to experimental data on Fe55 hits, so the use of an effective electron mass correction from [Green (1989)](https://doi.org/10.1063/1.345414) has been proposed by Craig Lage.
 
-Since Aug ???, it is implemented as:
+Since Aug 8, it is implemented as:
 ```python
 # Set up the diffusion step size at the operating temperature
 # First, calculate the approximate front side voltage
@@ -81,7 +81,7 @@ The following table summarizes these distributions in terms of median (which cor
 | 50 | 4951 | ITL-3800C-095 | 3.83 | 4.27 |
 | 70 | 2374 | E2V-CCD250-107 | 3.41 | 3.85 |
 
-The latter is derived from fitting the distributions with the model consisting of exponentially distributed conversion depth and gaussian scatter of measured sigmas. Details of the fits are shown [here](/images/validation/diffusion/diffusion_fe55_fits.png). Lowest and highest voltages fits are probably not completely reliable as the histograms deviate from expected shape. All other voltages are described quite well by such simple model.
+The latter is derived from fitting the distributions with the model consisting of exponentially distributed conversion depth and gaussian scatter of measured sigmas. Details of the fits are shown [here](../images/validation/diffusion/diffusion_fe55_fits.png). Lowest and highest voltages fits are probably not completely reliable as the histograms deviate from expected shape. All other voltages are described quite well by such simple model.
 
 Moreover, the data on surface conversion diffusion acquired earlier and published in [Rasmussen et al (2014)](https://arxiv.org/pdf/1407.5655.pdf) are also used for qualitative validation.
 
@@ -98,3 +98,4 @@ Camera
 
 ## Release and approval log:
 07/20/18 - Initial Version - Sergey Karpov
+08/08/18 - Update for a new diffusion model committed by Craig Lage - Sergey Karpov
