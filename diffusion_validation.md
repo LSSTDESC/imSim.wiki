@@ -98,4 +98,5 @@ Camera
 
 ## Release and approval log:
 07/20/18 - Initial Version - Sergey Karpov
+
 08/08/18 - Update for a new diffusion model committed by Craig Lage - Sergey Karpov
