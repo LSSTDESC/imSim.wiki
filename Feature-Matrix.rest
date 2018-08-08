@@ -59,7 +59,7 @@ have been peformed.
      - `Page link <https://github.com/LSSTDESC/imSim/wiki/diffusion_validation>`_
 
    * - Tree Rings
-     - tree_rings.py
+     - GalSim Feature (Silicon.cpp) / imSim configuration (tree_rings.py)
      - Data Taken at BNL on sensor XXX. 4 Sets of tree-rings can be found here.
      - FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX.
      - `Page link <https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation>`_
