@@ -44,19 +44,32 @@ The parameters are chosen based on data acquired by Hye-Yun Park on TS3 for 5 IT
 [[/images/validation/tree-rings/BNL-Treering-spectral-power.png|Input data used for selection of tree ring parameters]]
 
 The parameters are randomly generated for all sensors using [build_tree_ring_file.py](https://github.com/LSSTDESC/imSim/blob/master/data/tree_ring_data/build_tree_ring_file.py) script according to the following rules:
-  * 15 sin + 15 cos frequencies (with random phases) normally distributed with mean 60 pix and sigma 10 pix
-  * 5 sin + 5 cos frequencies (with random phases) normally distributed with mean 35 pix and sigma 10 pix
+  * 15 sine + 15 cosine frequencies (with random phases) normally distributed with mean 60 pix and sigma 10 pix
+  * 5 sine + 5 cosine frequencies (with random phases) normally distributed with mean 35 pix and sigma 10 pix
   * 60% sensors have small amplitudes, 40% - large (order of magnitude larger) amplitudes, uniformly distributed with ~2 times spread.
 
 Actual parameters pre-generated for all sensors are stored in [tree_ring_parameters_2018-04-26.txt](https://github.com/LSSTDESC/imSim/blob/master/data/tree_ring_data/tree_ring_parameters_2018-04-26.txt). The code in [imsim/tree_rings.py](https://github.com/LSSTDESC/imSim/blob/master/python/desc/imsim/tree_rings.py) reads this file, constructs radial displacement function and passes it to *galsim.SiliconSensor* constructor in [galsim/sensor.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/sensor.py). Then the low-level C++ code in [Silicon.cpp](https://github.com/GalSim-developers/GalSim/blob/master/src/Silicon.cpp) uses it for actual displacement of incoming photons, applying also conversion depth correction to it (so the electrons converted deeper have smaller displacement). The latter is handled by *Silicon::insidePixel* method.
 
 ## Validation Criteria
 
-Area deviations and pixel shifts between the data and several simulated tree rings are compared statistically (need quantitative measure).
+The validation is based on an uniform analysis of flat fields from large set of CCDs studied at BNL on TS3 and TS8. The superflats have been created from all available flat field frames, and then processed using the code published [here](https://github.com/karpov-sv/lsst-misc/blob/master/Tree_Rings_Analysis.ipynb). Processing consisted of high-pass filtering of superflats, artefact and noise masking, automatic determination of tree rings center, and derivation of an angle-averaged relative intensity variation as a function of radius.
+
+The simulated data have been generated for all 189 different *imSim* sensor configurations using analytic formulae for pixel area variations shown above.
+
+The following criteria are used for comparison of simulated and experimental data:
+ * Visual comparison of flat fields
+ * Average periodograms
+ * Radius-dependent frequency structure (radius-resolved periodogram)
+ * Distribution of amplitudes at fixed radius
+ * Radial dependence of amplitude, estimated through sliding window sample variance corrected to sine wave amplitude using *sqrt(2)* coefficient.
 
 ## Validation Results
 
-Current images (which image should we use here?) show qualitative agreement.
+### Simulated flat fields
+
+[[/images/validation/tree-rings/treerings_simulated_flats.png|Comparison of simulated flats to actual ITL sensor data]]
+
+Simulated flat field (right) looks quite similar to the actual one acquired on TS3 at BNL (left). Color-coded are relative intensity variations corresponding to effective pixel area changes due to electron displacement.
 
 ## Relevant Project Team for input if any:
 Camera
