@@ -3,11 +3,13 @@
 During the propagation of electrons inside the silicon, they are repeatedly scattered that leads to their displacement in the pixel plane.
 
 ## Contact person(s) if any:
+
 Craig Lage, Andrei Nomerotski/SAWG
 
 ## Reference Material:
+
 Description of theoretical model used to estimate electron diffusion amplitude is given in Craig Lage' [document](https://github.com/karpov-sv/Poisson_CCD22/raw/hole20/docs/BF_WP_11Nov16.pdf) on Poisson\_CCD22 low-level simulator.
-Discussion of whether this model properly describes the diffusion of Fe66 hits seen in the experiments is presented in the following talks by Sergey Karpov - [1](https://confluence.slac.stanford.edu/download/attachments/229017346/Karpov_Diffusion_in_Poisson_Simulator.pdf?version=1&modificationDate=1527604748000&api=v2), [2](https://confluence.slac.stanford.edu/download/attachments/229017346/Karpov_Diffusion_in_Poisson_Simulator_cont.pdf?version=3&modificationDate=1530023967000&api=v2) and by Craig Lage - [3](https://confluence.slac.stanford.edu/download/attachments/236503647/SAWG_Fe55_07Aug18.pdf?version=1&modificationDate=1533660751000&api=v2).
+Discussion of whether this model properly describes the diffusion of Fe66 hits seen in the experiments is presented in the following talks by Sergey Karpov - [1](https://confluence.slac.stanford.edu/download/attachments/229017346/Karpov_Diffusion_in_Poisson_Simulator.pdf?version=1&modificationDate=1527604748000&api=v2), [2](https://confluence.slac.stanford.edu/download/attachments/229017346/Karpov_Diffusion_in_Poisson_Simulator_cont.pdf?version=3&modificationDate=1530023967000&api=v2) and by Craig Lage - [3](https://confluence.slac.stanford.edu/download/attachments/236503647/SAWG_Fe55_10Aug18.pdf?version=1&modificationDate=1533923443000&api=v2).
 
 Also some information, including previous efforts of measuring voltage dependency of diffusion, is available in the Andy Rasmussen article [4](https://arxiv.org/pdf/1407.5655.pdf)
 
@@ -94,9 +96,11 @@ Since Aug 8, 2018 GalSim uses the diffusion model that is mostly consistent with
 Small discrepancy is seen for lower voltages and is most probably related to unoptimal *Vfront* adjustment.
 
 ## Relevant Project Team for input if any:
+
 Camera
 
 ## Release and approval log:
+
 07/20/18 - Initial Version - Sergey Karpov
 
 08/08/18 - Update for a new diffusion model committed by Craig Lage - Sergey Karpov
