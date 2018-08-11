@@ -71,9 +71,24 @@ The following criteria are used for comparison of simulated and experimental dat
 
 Simulated flat field (right) looks quite similar to the actual one acquired on TS3 at BNL (left). Color-coded are relative intensity variations corresponding to effective pixel area changes due to electron displacement.
 
+### Average periodograms
+
+[[/images/validation/tree-rings/treerings_periodograms.png|Comparison of periodograms of simulated and actual data]]
+
+### Radius-resolved periodograms
+
+[[/images/validation/tree-rings/treerings_radial_powers.png|Comparison of radius-resolved periodograms of simulated and actual data]]
+
+### Amplitudes at fixed radius and radial dependence
+
+[[/images/validation/tree-rings/treerings_amplitudes.png|Comparison of amplitudes of simulated and actual data]]
+
 ## Relevant Project Team for input if any:
+
 Camera
 
 ## Release and approval log:
+
 03/30/18 - Initial Version - CWW
+
 08/11/18 - Updated version with more details on model and validation - Sergey Karpov
