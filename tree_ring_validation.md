@@ -1,6 +1,6 @@
 # Effect: Tree rings
 
-During the growing of silicon boules the doping percentage can vary over time building "tree-ring" like structure in doping concentration. Much like a n-p junction, the gradient in doping establishes a static lateral electric field causing electrons to drift laterally into adjacent pixels while traveling through the silicon bulk.
+During the growing of silicon boules the doping percentage can vary over time building "tree-ring" like structure in doping concentration. Much like a n-p junction, the gradient in doping establishes a static lateral electric field causing electrons to drift laterally into adjacent pixels while traveling through the silicon bulk. It leads to position-dependent distortions of the images, as well as to periodic intensity variations in flat fields.
 
 [[/images/validation/tree-rings/treerings_E2V_sample.png|Typical tree rings seen in flatfields]]
 
