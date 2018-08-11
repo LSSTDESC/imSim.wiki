@@ -4,7 +4,7 @@ During the growing of silicon boules the doping percentage can vary over time bu
 
 [[/images/validation/tree-rings/treerings_E2V_sample.png|Typical tree rings seen in flatfields]]
 
-For a more thorough introduction see [Need Link](blank)
+For a more thorough introduction see e.g. [Okura et al. (2015)](https://arxiv.org/abs/1504.05614).
 
 ## Contact person(s) if any:
 Craig Lage, Mike Jarvis, Andrei Nomerotski/SAWG
@@ -36,6 +36,7 @@ The following model is selected to represent the effect:
 
 Polynomial term describes the increase of tree rings amplitude with moving away from the center.
 Corresponding area variation is then
+
 ![area variation](https://latex.codecogs.com/svg.latex?%5Cdpi%7B150%7D%20%5Cdelta%20S%20%3D%20%28%5Csum%20%5Ccos%28%5Comega_i%20r%20&plus;%20%5Cphi_i%29%20&plus;%20%5Csum%20%5Csin%28%5Comega_j%20r%20&plus;%20%5Cphi_j%29%29%5Ccdot%28A%20&plus;%20Br%5E4%29)
 
 The parameters are chosen based on data acquired by Hye-Yun Park on TS3 for 5 ITL and 1 E2V sensors, available [here](https://github.com/LSSTDESC/imSim/blob/master/data/tree_ring_data/BNL_data.tar.gz).
