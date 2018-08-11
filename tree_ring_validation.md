@@ -75,13 +75,30 @@ Simulated flat field (right) looks quite similar to the actual one acquired on T
 
 [[/images/validation/tree-rings/treerings_periodograms.png|Comparison of periodograms of simulated and actual data]]
 
+Average periodograms of simulated data (lower) are generally consistent with experimental data (upper panel) except for a slight shift of main peak to longer periods and the absence of lower-period excess seen in actual data.
+The latter is despite the presence of actual frequencies there in simulation (see overplotted histogram of simulated frequency components in the lower panel).
+
 ### Radius-resolved periodograms
 
 [[/images/validation/tree-rings/treerings_radial_powers.png|Comparison of radius-resolved periodograms of simulated and actual data]]
 
-### Amplitudes at fixed radius and radial dependence
+Radius-resolved periodograms of actual data (upper) show signs of an evolution of primary frequencies with radius - on smaller radii periods of oscillations are larger, tree rings appear "smoother" than on larger radii. This may also be seen visually in the flat fields above. Radius-resolved periodograms of simulated data are flat, as expected from the underlying model.
+
+### Amplitudes at fixed radius
 
 [[/images/validation/tree-rings/treerings_amplitudes.png|Comparison of amplitudes of simulated and actual data]]
+
+Amplitudes estimated as a sample variance between 5000 and 5500 pixels radii (multiplied by *sqrt(2)* to convert to sine wave amplitude) of simulated data (lower panel) show characteristic two-peak structure due to underlying model which includes 60% lower-amplitude sensors and 40% higher amplitude ones. Actual experimental data (upper) show smooth, continuous distribution of amplitudes instead, with smaller amount of higher amplitude sensors than simulated.
+
+### Radial dependence of amplitudes
+
+[[/images/validation/tree-rings/treerings_radial.png|Comparison of radial amplitudes of simulated and actual data]]
+
+Radial dependence of aplitude, estimated by a sliding window sample variance (multiplied by *sqrt(2)* to convert to sine wave amplitude) of simulated data (lower) show the same characteristic two sets distribution due to underlying model. It also shows generally smoother growth with radius than experimental data (upper) - experimental data seem to grow faster with radius, probably with polynomial degree larger than 4 used in the model.
+
+### Conclusions
+
+Overall properties of simulated tree rings look qualitatively similar to actual ones of sensors measured at BNL, with some minor properties missing (radial dependence of primary frequencies, radual dependence of amplitudes).
 
 ## Relevant Project Team for input if any:
 
