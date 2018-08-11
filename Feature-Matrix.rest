@@ -60,12 +60,9 @@ have been peformed.
 
    * - Tree Rings
      - GalSim Feature (Silicon.cpp) / imSim configuration (tree_rings.py)
-     - Data Taken at BNL on sensor XXX. 4 Sets of tree-rings can be found here.
-     - FFT of BNL data is used to synthesize a sum of sinusoids with amplitude XXX.
+     - Analytic model is used to pre-compute 189 unique sensor models with randomized parameters empirically based on BNL acquired data.  
+     - Radial displacement profile is modelled as a sum of 40 sinusoids modulated by a power law function.
      - `Page link <https://github.com/LSSTDESC/imSim/wiki/tree_ring_validation>`_
-       A set of 20 frequencies and an amplitude that increases as the fourth power of the
-       radius are used to generate doping-induced area distortions.
-       A set of two amplitude levels are used to simulate a hybrid focal plane.
 
    * - CTE
      - camera_readout.py
