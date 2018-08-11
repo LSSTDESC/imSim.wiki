@@ -2,40 +2,52 @@
 
 During the growing of silicon boules the doping percentage can vary over time building "tree-ring" like structure in doping concentration. Much like a n-p junction, the gradient in doping establishes a static lateral electric field causing electrons to drift laterally into adjacent pixels while traveling through the silicon bulk.
 
+[[/images/validation/tree-rings/treerings_E2V_sample.png|Typical tree rings seen in flatfields]]
+
 For a more thorough introduction see [Need Link](blank)
 
 ## Contact person(s) if any:
 Craig Lage, Mike Jarvis, Andrei Nomerotski/SAWG
 
 ## Reference Material
-See recent talk by Craig Lage [here](https://confluence.slac.stanford.edu/display/LSSTDESC/January+-+June+2018)
+
+See recent talk by Craig Lage [here](https://confluence.slac.stanford.edu/download/attachments/229017346/Karpov_Treerings_in_Data_2.pdf?version=2&modificationDate=1526392245000&api=v2)
+
+Tree rings analysis using BNL data by Sergey Karpov is [here](https://confluence.slac.stanford.edu/download/attachments/229017346/Karpov_Treerings_in_Data_2.pdf?version=2&modificationDate=1526392245000&api=v2)
+
+Another review of tree rings in BNL sensors by Hye-Yun Park is [here](https://confluence.slac.stanford.edu/download/attachments/236503590/tree_rings_DESC_CMU.pdf?version=1&modificationDate=1532465107000&api=v2)
+
 
 ## Data Provenance:
-Data for validation taken from 5 sensors on TS3 at BNL (4 ITL, 1 E2V) by HyeYun Park on ????.  (Need more details here).
 
-Data can be found XXX (here... we need to organize all of the input somewhere. E-traveler?)
+The model is validated using the data acquired at BNL on TS3 (30 ITL, 37 E2V sensors, 106 runs in total) and on TS8 (39 ITL, 72 E2V sensors, 496 runs in total).
 
-Sensors include:
-1. ITL-017
-2. ITL-098
-3. ITL-206
-4. ITL-283
-5. ITL-350
-6. E2V-260
+All data are available on ASTRO cluster in BNL at: */gpfs01/astro/workarea/ccdtest/prod*
 
-(note disagreement with summary numbers above)
+The model parameters
 
 ## Model Details
 
-It is noticed in the data that the tree ring amplitude increase as moving away from the center. The relationship can be parameterized to a A+B*r^4 model.  This effect is shown along with a fitted line to the function for the six sensors in a figure below. Note that there is a wide variation in the magnitude of the tree-ring area distortions (more quantitative description here).
+The tree rings are typically seen in flat field images where they represent the effective pixel area variation (or the Jacobian of coordinate transformation). On the other hand, for efficient simulation of data the coordinate distortion function is necessary. Therefore, it is decided to build an analytical model for radial coordinate displacement, and then compute pixel area variation from it.
 
-[[/images/validation/tree-rings/BNL-Treering-area.png|BNL Tree ring area]]
+The following model is selected to represent the effect:
 
-The tree rings do not seem to be represented well by single sinusoid. The measured spectral power from the BNL data is shown below:
+![radial displacement](https://latex.codecogs.com/svg.latex?%5Cdpi%7B150%7D%20%5Cdelta%20r%20%3D%20%28%5Csum%20%5Csin%28%5Comega_i%20r%20&plus;%20%5Cphi_i%29/%5Comega_i%20-%20%5Csum%20%5Ccos%28%5Comega_j%20r%20&plus;%20%5Cphi_j%29/%5Comega_j%29%5Ccdot%28A%20&plus;%20Br%5E4%29)
 
-[[/images/validation/tree-rings/BNL-Treering-spectral-power.png|[BNL Tree FFT]]
+Polynomial term describes the increase of tree rings amplitude with moving away from the center.
+Corresponding area variation is then
+![area variation](https://latex.codecogs.com/svg.latex?%5Cdpi%7B150%7D%20%5Cdelta%20S%20%3D%20%28%5Csum%20%5Ccos%28%5Comega_i%20r%20&plus;%20%5Cphi_i%29%20&plus;%20%5Csum%20%5Csin%28%5Comega_j%20r%20&plus;%20%5Cphi_j%29%29%5Ccdot%28A%20&plus;%20Br%5E4%29)
 
-Based on the Fourier transform of this data, a range of frequencies (20 total) are randomly drawn to represent the doping variation function. Based on the observed FFT, 75% have a spatial frequency drawn from a Gaussian with a mean of 60 pixels and a sigma of 10 pixels. 25% have a spatial frequency drawn from a Gaussian with a mean of 35 pixels and a sigma of 10 pixels.  Each frequency in the model is also given a random phase.
+The parameters are chosen based on data acquired by Hye-Yun Park on TS3 for 5 ITL and 1 E2V sensors, available [here](https://github.com/LSSTDESC/imSim/blob/master/data/tree_ring_data/BNL_data.tar.gz).
+
+[[/images/validation/tree-rings/BNL-Treering-spectral-power.png|Input data used for selection of tree ring parameters]]
+
+The parameters are randomly generated for all sensors using [build_tree_ring_file.py](https://github.com/LSSTDESC/imSim/blob/master/data/tree_ring_data/build_tree_ring_file.py) script according to the following rules:
+  * 15 sin + 15 cos frequencies (with random phases) normally distributed with mean 60 pix and sigma 10 pix
+  * 5 sin + 5 cos frequencies (with random phases) normally distributed with mean 35 pix and sigma 10 pix
+  * 60% sensors have small amplitudes, 40% - large (order of magnitude larger) amplitudes, uniformly distributed with ~2 times spread.
+
+Actual parameters pre-generated for all sensors are stored in [tree_ring_parameters_2018-04-26.txt](https://github.com/LSSTDESC/imSim/blob/master/data/tree_ring_data/tree_ring_parameters_2018-04-26.txt). The code in [imsim/tree_rings.py](https://github.com/LSSTDESC/imSim/blob/master/python/desc/imsim/tree_rings.py) reads this file, constructs radial displacement function and passes it to *galsim.SiliconSensor* constructor in [galsim/sensor.py](https://github.com/GalSim-developers/GalSim/blob/master/galsim/sensor.py). Then the low-level C++ code in [Silicon.cpp](https://github.com/GalSim-developers/GalSim/blob/master/src/Silicon.cpp) uses it for actual displacement of incoming photons, applying also conversion depth correction to it (so the electrons converted deeper have smaller displacement). The latter is handled by *Silicon::insidePixel* method.
 
 ## Validation Criteria
 
@@ -50,3 +62,4 @@ Camera
 
 ## Release and approval log:
 03/30/18 - Initial Version - CWW
+08/11/18 - Updated version with more details on model and validation - Sergey Karpov
