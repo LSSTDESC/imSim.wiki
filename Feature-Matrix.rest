@@ -45,12 +45,10 @@ have been peformed.
      - Validation Page and Notebooks
 
    * - Brighter Fatter
-     - GalSim Feature (link)
-     - BF slopes measured on TS-X See LCA-XXX
-     - GalSim reads in output from full electrostatic solver and does linear interpolation,  See page link
+     - GalSim Feature (Silicon.cpp)
+     - Linear scaling of pixel edge vertices displacement derived with Poisson Solver. Pre-computed solutions available for both E2V and ITL sensors, with both 8 and 32 vertices per edge.
+     - GalSim reads in vertex data from full electrostatic Poisson solver, scales them linearly with collected charges, and co-adds the effects from all pixels iteratively while collecting the image.
      - `Page link <https://github.com/LSSTDESC/imSim/wiki/brighter_fatter_validation>`_
-       The solution to a full electrostatic solver interpolates distorted pixel boundaries as
-       function of pixel level. These boundaries are used as the sensor is being filled with electrons.
 
    * - Diffusion
      - GalSim Feature (sensor.py / Silicon.cpp)
