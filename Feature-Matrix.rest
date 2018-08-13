@@ -30,7 +30,7 @@ Go directly to:
 Sensor Table
 ------------
 
-This table is a list of current and not yet implemented sensor effects in imSim along with
+This table is a list of current and not yet implemented `sensor effects in imSim <https://github.com/LSSTDESC/imSim/wiki/Sensor-Effects>`_ along with
 pointers to the techniques used to implement them and the internal validation tests that
 have been peformed.
 
