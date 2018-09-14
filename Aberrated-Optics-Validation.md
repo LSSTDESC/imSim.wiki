@@ -128,3 +128,14 @@ distinct state of the LSST optical system. Coefficients are shown in units of ob
 
 Figure 4: A two dimensional fit of randomly generated Zernike Coefficients in the exit pupil of 
 LSST. Coefficients are shown in units of observed wavelength.
+
+## Known Issues
+
+Progress on improvments to this model are currently being tracked in issue [LSSTDESC/imSim#128](https://github.com/LSSTDESC/imSim/issues/128). Please see this issue for the most up to date information.
+
+In LSSTDESC/DC2-production#259 it was pointed out that the modeled PSF's are too round. Some of this was attributed to identified bugs, but it did not fully solve the problem. The issue mentions that the undersampling of the focal plane might effect the ellipticity of the optical PSF by introducing vertical and horizontal symmetry. In particular, the sampling points happen to be at the nodes of Z19, and the peaks/valleys of Z18 (see
+https://www.telescope-optics.net/images/zernike_noll.PNG)
+
+It was also pointed out that the modeled deviations might be too close to the nominal optical model, and we need to allow more variation in the simulated deviations. The current optical model only considers a small part of the deviations that the optical system will introduce. Since we are specifically modeling effects that are uncorrected by the closed-loop system - which handles slowly varying errors - our models are only an approximation.
+
+As a temporary stop-gap PR LSSTDESC/imSim#164 reduces the FoV fitting function from Z4 through Z22 to Z4 through Z15. It also multiplies amplitudes of the optics misalignments by an artificial factor of 3.
