@@ -1,3 +1,5 @@
+Note you can edit this wiki externally using the repo: https://github.com/LSSTDESC/imSim.wiki.git
+
 ## Overall approach
 
 Note: issues organized in categories/status can be found in [imSim issue Tracking Board](https://github.com/LSSTDESC/imSim/projects/1).
@@ -33,4 +35,3 @@ Relevant Issues:
 
 
 ## Physics and feature requests and connection to issues.
-
