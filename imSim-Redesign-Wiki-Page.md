@@ -1,4 +1,4 @@
-Note you can edit this wiki externally by cloning the repo: https://github.com/LSSTDESC/imSim.wiki.git
+Note you can also edit this wiki externally by cloning the repo: https://github.com/LSSTDESC/imSim.wiki.git
 
 ## Overall approach
 
@@ -26,12 +26,14 @@ Relevant Issues:
 
 ### Parallelization of sensor accumulation with openMP.
 
+[GalSim #?]()
 
-### Absorption of 
+### Absorption of sims_galSimInterface code
 
 ## Design considerations
 
 ### Photon Counting Studies
 
+[#214](../issues/214)
 
 ## Physics and feature requests and connection to issues.
