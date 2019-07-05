@@ -30,6 +30,8 @@ Relevant Issues:
 
 ### Absorption of sims_galSimInterface code
 
+### Multi-sensor type infrastructure
+
 ## Design considerations
 
 ### Photon Counting Studies
