@@ -38,6 +38,15 @@ Relevant Issues:
 
 ### Modification of object drawing to return photon list
 
+Relevant Issues:
+
+[#201](../issues/201)
+[#214](../issues/214)
+
+Currently imSim draws each sensor in parallel with the objects being added as postage stamps to the larger image.  This means we have to hold all the objects in memory to be used, and has the drawback that the photons from different objects are not properly physically mixed. 
+
+In the new design each object will be passed via multi-processing to the GalSim photon shooting algorithm and all of the photons will be collected into a single pool for raining down on the sensors using openMP.
+
 ### Parallelization of sensor accumulation with openMP.
 
 [GalSim #?]()
