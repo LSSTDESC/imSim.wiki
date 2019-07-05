@@ -11,9 +11,14 @@ Our redesign is fallowing a basic pattern developed at the meeting in Berkeley.
 Here were the initial slides from Berkeley 2019 meeting are here [UCB 2019](https://docs.google.com/presentation/d/1Gjv2SaUFvreR9COHymhN6hg8xHQJnNs2gs38HUi7A6k/edit?usp=sharing)
 (I think there were also some notes.. but it was probably a google document so I can't find it :( )
 
-Decisions were to:
+Decisions made were to (see below for more details):
 
--  Have a new high performance instance catalog format. Since that time we have also decided to let imSim additionally run from a new product called a Sky Catalog (SC) that would be produced by the CS team from CosmoDCx + stars etc. (See below) 
+-  Have a new high performance instance catalog format. Since that time we have also decided to let imSim additionally run from a new product called a Sky Catalog (SC) that would be produced by the CS team from CosmoDCx + stars etc. 
+
+- Collect the photons from each object and put them into a pool to rain into the silicon model
+- Speed putting the photons into the silicon with an OpenMP approach.
+- Incorporate the code driving code now in the simsGalSimInterface into the main imSim codebase.
+- When possible try to reduce or optionally remove dependence on external LSST dependencies.
 
 ## Components
 
