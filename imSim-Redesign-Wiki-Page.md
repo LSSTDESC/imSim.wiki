@@ -6,6 +6,15 @@ Note: issues organized in categories/status can be found in [imSim issue Trackin
 
 This wiki is for hosting design documents, planning documentation and links to relevant issues for the imSim redesign.
 
+Our redesign is fallowing a basic pattern developed at the meeting in Berkeley.
+
+Here were the initial slides from Berkeley 2019 meeting are here [UCB 2019](https://docs.google.com/presentation/d/1Gjv2SaUFvreR9COHymhN6hg8xHQJnNs2gs38HUi7A6k/edit?usp=sharing)
+(I think there were also some notes.. but it was probably a google document so I can't find it :( )
+
+Decisions were to:
+
+-  Have a new high performance instance catalog format. Since that time we have also decided to let imSim additionally run from a new product called a Sky Catalog (SC) that would be produced by the CS team from CosmoDCx + stars etc. (See below) 
+
 ## Components
 
 ### New Sky and instance Catalogs
@@ -15,6 +24,11 @@ Relevant Issues:
 [#71](../issues/71)
 [#222](../issues/222)
 
+Instance Catalogs (IC)s should be in binary format with bi-directional text file converters.  When reading an instance catalog all components of an object should be presented to imSim at the same time and the amount of used memory can be limited to a fixed value. 
+
+A new data product called a Sky Catalog (SC) will also be usable.  These data file(s) will contain descriptions all of the objects we would want to simulate on the sky. It will be split up into sky chunks which only covers what we want to simulate. It will have all of the information for the objects that we want to simulate, critically including the proper motion and transient variability parameters. The SCs can be distributed Using a pared down OpSim database file we can drive running imSim from that file.
+
+imSim will have the option of either producing instance catalogs from the sky catalog (which can then be run) or it will be able to be run directly on the sky catalog itself. Produced instance catalogs can be used for checks of input used and also for running in lighter weight environments with resource limitations. Users will also be able to continue to create and run with instance catalogs for non DC scale simulation work where they have made the instance catalogs by hand or by some other program.
 
 ### Batoid and raytracing
 
