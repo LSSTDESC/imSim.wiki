@@ -1,4 +1,4 @@
-Note you can edit this wiki externally using the repo: https://github.com/LSSTDESC/imSim.wiki.git
+Note you can edit this wiki externally by cloning the repo: https://github.com/LSSTDESC/imSim.wiki.git
 
 ## Overall approach
 
