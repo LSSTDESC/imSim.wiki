@@ -1,5 +1,39 @@
 Note you can also edit this wiki externally by cloning the repo: https://github.com/LSSTDESC/imSim.wiki.git
 
+## Meetings / Documents etc.
+
+### 07/19 Paris meetings
+
+We used slides 9/10/11 of the [Computing Planning](https://docs.google.com/presentation/d/1C3sG5iyQz86iHVq41rhSSO5Co5OAynerZaRn1F7Owao/edit#slide=id.g5d1f448905_0_24) slides on imSim as a framework during the discussion.
+
+- Since the last meeting in February/March we successfully began integration of Batoid with GalSim/imSim (through NERSC grant), did testing and counting of photon collection to understand memory/resource and design needs, and have an initial [PR](https://github.com/GalSim-developers/GalSim/pull/1028) to implement raining of photons in giant pool via OpenMP to the sensor model. 
+
+In discussion of what we learned and conclusions from these studies we found:
+
+1) We need to arrange things so we can return a photon list without drawing images.
+2) Since the photon count is dominated by bright stars which we are now FFTing, we should continue to do that and add them with the sky background to the canvas that we are going to add the photons to.  This will be somewhat unphysical in the wings but near the core we can't use those stars anyway.
+
+We then discussed next steps and what we need to implement. New features include:
+
+- New sky and instance catalog.  See links for more info on sky catalog, but this will require planning and discussion with the CSim group.  We also need to be able to produce and read a new high performance instance catalog for smaller scale work including text converters (this was re-asked for by DMatter people in the meeting).
+
+See below for overall components needed but we discussed the desired framework we would like to see along with next steps which would refactor code and incorporate those pieces now in sims_GalSimInterface etc.  We discussed whether it made sense to move from having an external code base calling GalSim as a library to moving to a model where we leverage the GalSim YAML config system and have imSim be a set of externally versioned modules, where the at various entry points in GalSim would call them.  This would have the advantage that some of these modules (for example to read SkyCatalog) could also be used by things like WFIRST simulations.
+
+After the meeting Chris talked more with Mike about the possibility to add more entry points in GalSim for this purpose to allow us to call various pieces of the simulation such as checkpointing and electronics simulation and Mike will look into this. The other way to do this may be to have a python script that that still drives the GalSim config system. This may be necessary to allow command line configuration for example.
+
+Homeworks towards the next period are:
+
+1) Josh and Mike will work on some refactoring of the galSim code to make chromatic shooting work properly and smoothly integrate the atmospheric PSF photon list passing to Batoid and then onto the sensor model.
+
+2) Mike will work on improvements to only returning a photon list while drawing an object.
+
+3) Jim and Chris will work on the SkyCatalog/instance Catalog design with others in the computer group and Jim will work on trying to do an initial sky Catalog design.
+
+4) Jim will try implementing a simplified sky or instance catalog piece inside of the GalSim config framework to see how that would work as a framework. He will look at previous DES examples and try to understand how we might work in that framework. Either though a driving script or completely though the YAML interface.
+
+Continued work on imSim realism improvements will happened independent of this work (as it can always be moved later) and will be presented in the SSim meetings where we can also interface with the AGs.
+
+
 ## Overall approach
 
 Note: issues organized in categories/status can be found in [imSim issue Tracking Board](https://github.com/LSSTDESC/imSim/projects/1).
