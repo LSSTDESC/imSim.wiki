@@ -29,7 +29,7 @@ Homeworks towards the next period are:
 
 3) Jim and Chris will work on the SkyCatalog/instance Catalog design with others in the computer group.
 
-4) Jim will try implementing a simplified sky or instance catalog piece inside of the GalSim config framework to see how that would work as a framework. He will look at previous DES examples and try to understand how we might work in that framework. Either though a driving script or completely though the YAML interface.
+4) Jim will try implementing a simplified sky or instance catalog piece inside of the GalSim config framework to see how that would work as a framework. He will look at previous DES examples and try to understand how we might work in that framework. Either though a driving script or completely though the YAML interface. Notes on the YAML interface can be found here: [Config Docs](https://github.com/GalSim-developers/GalSim/wiki/Config-Documentation)
 
 Continued work on imSim realism improvements will happened independent of this work (as it can always be moved later) and will be presented in the SSim meetings where we can also interface with the AGs.
 
