@@ -27,7 +27,7 @@ Homeworks towards the next period are:
 
 2) Mike will work on improvements to only returning a photon list while drawing an object.
 
-3) Jim and Chris will work on the SkyCatalog/instance Catalog design with others in the computer group and Jim will work on trying to do an initial sky Catalog design.
+3) Jim and Chris will work on the SkyCatalog/instance Catalog design with others in the computer group.
 
 4) Jim will try implementing a simplified sky or instance catalog piece inside of the GalSim config framework to see how that would work as a framework. He will look at previous DES examples and try to understand how we might work in that framework. Either though a driving script or completely though the YAML interface.
 
