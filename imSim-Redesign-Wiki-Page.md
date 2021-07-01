@@ -100,7 +100,11 @@ Complications with generating the entire list of object photons for an exposure 
 * For some total exposure length the total amount of photon data could exceed available memory.
 * As electrons accumulate in sensor pixels, the effective geometric boundaries of the pixels on the focal plane change, so pixel boundary updates are required during the exposure to accurately model charge accumulation based on photon positions.
 
-Propose a co-solution to both of these complications by approaching the total exposure time through a series of shorter sub-exposures. Pixel boundaries can be updated and object photon lists can be refreshed between sub-exposures.
+Propose a co-solution by approaching the total exposure time through a series of shorter sub-exposures. Given the exposure time for a sub-exposure, photons would be generated for all objects for that sub-exposure time and rained down onto the sensor. Pixel boundaries can be updated and object photon lists can be refreshed between sub-exposures. The process is repeated until the cumulative exposure time from the sub-exposures reaches the total exposure time.
+
+Benefits of this approach:
+* Pixel boundary update accuracy is insensitive to photon order within each sub-exposure, since pixel boundaries will not be updated during a sub-exposure, so the developers are free to try to optimize photon order for performance.
+* Pixel boundary updates are separated from charge accumulation, so no local locking mechanisms are required during pixel boundary updates.
 
 Estimate the number of sub-exposures required to accurately update pixel boundaries:
 1. Choose the maximum change (delta) in the number of electrons in a single pixel that should trigger a pixel boundary update.
@@ -111,12 +115,15 @@ Estimate the number of sub-exposures required to satisfy available memory constr
 2. Given the memory (m) required for each photon, the number of photons in memory at once is p = M/m.
 3. Given a list of object fluxes and a total exposure time we can estimate the total number of object photons (P) in the total exposure.
 4. The number of sub-exposures required to keep within memory constraints is then P/p.
+5. Photon number statistics and details of bright object implementation would be required to estimate this number of sub-exposures.
 
-photon number statistics
-bright objects
-python level trigger of pixel boundary update
-CPU-GPU
-overhead
+Considerations:
+* A Python level trigger of the pixel boundary update would allow high level coordination of sub-exposure operations, as we may not need to do a pixel boundary update after every sub-exposure if the photon memory constraint is more severe. Though if the pixel boundary update operation is relatively brief it can also be done more often for increased accuracy.
+* Knowing the balance of performance between generating photons from the object list and raining them down onto the sensor will inform the feasibility of this approach.
+* brightest objects handled differently?
+* faint objects, do all photons at once, reduce number of objects in main loop
+* CPU-GPU
+* atomic/lock/replication-reduction for multiple threads/work-items accumulation
 
 http://galsim-developers.github.io/GalSim/_build/html/gsobject.html#galsim.GSObject.max_sb
 
