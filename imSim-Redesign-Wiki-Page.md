@@ -104,12 +104,12 @@ Propose a co-solution by approaching the total exposure time through a series of
 
 Benefits of this approach:
 * Pixel boundary update accuracy is insensitive to photon order within each sub-exposure, since pixel boundaries will not be updated during a sub-exposure, so the developers are free to try to optimize photon order for performance.
-* Pixel boundary updates are separated from charge accumulation, so no local locking mechanisms are required during pixel boundary updates.
+* Pixel boundary updates are separated from charge accumulation, so no local locking mechanisms are required on pixel regions during pixel boundary updates.
 
 Estimate the number of sub-exposures required to accurately update pixel boundaries:
 1. Choose the maximum change (delta) in the number of electrons in a single pixel that should trigger a pixel boundary update.
 2. Given the full well depth (D) of a sensor pixel, the number of sub-exposures required to update pixel boundaries sufficiently often for an object pixel that will reach exactly the full well depth at the end of the exposure is D/delta. Lower surface brightness pixels will be updated more often than necessary, but sufficiently often. Higher surface density pixels will saturate, so the details of the pixel boundaries are not as critical to model in detail, though we should ensure that the results are sufficiently bad.
-3. For LSST we expect D = ~100k so for delta ~1k we would expect ~100 sub-exposures, which could be feasible.
+3. For LSST we expect D = ~100k, so for delta = ~1k we would expect ~100 sub-exposures, so this could be feasible.
 
 Estimate the number of sub-exposures required to satisfy available memory constraints:
 1. Choose the amount of memory (M) to be allocated to hold photon data.
