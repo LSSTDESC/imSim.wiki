@@ -96,9 +96,27 @@ In the new design each object will be passed via multi-processing to the GalSim 
 
 ### Sub-exposure approach to photon batches and pixel boundaries
 
-Complications with generating the entire list of object photons at once and raining them down onto a sensor in a single pass:
-* For some total exposure length the total amount of photon data could exceed available memory
-* As electrons accumulate in sensor pixels, the effective geometric boundaries of the pixels on the focal plane change, so pixel boundary updates are required during the exposure to accurately model charge accumulation based on photon positions
+Complications with generating the entire list of object photons for an exposure at once and raining them down onto a sensor in a single pass:
+* For some total exposure length the total amount of photon data could exceed available memory.
+* As electrons accumulate in sensor pixels, the effective geometric boundaries of the pixels on the focal plane change, so pixel boundary updates are required during the exposure to accurately model charge accumulation based on photon positions.
+
+Propose a co-solution to both of these complications by approaching the total exposure time through a series of shorter sub-exposures. Pixel boundaries can be updated and object photon lists can be refreshed between sub-exposures.
+
+Estimate the number of sub-exposures required to accurately update pixel boundaries:
+1. Choose the maximum change (delta) in the number of electrons in a single pixel that should trigger a pixel boundary update.
+2. Given the full well depth (D) of a sensor pixel, the number of sub-exposures required to update pixel boundaries sufficiently often for an object pixel that will reach exactly the full well depth at the end of the exposure is D/delta. Lower surface brightness pixels will be updated more often than necessary, but sufficiently often. Higher surface density pixels will saturate, so the details of the pixel boundaries are not as critical to model in detail, though we should ensure that the results are sufficiently bad. For LSST we expect D = ~100k so for delta ~1k we would expect ~100 sub-exposures, which could be feasible.
+
+Estimate the number of sub-exposures required to satisfy available memory constraints:
+1. Choose the amount of memory (M) to be allocated to hold photon data.
+2. Given the memory (m) required for each photon, the number of photons in memory at once is p = M/m.
+3. Given a list of object fluxes and a total exposure time we can estimate the total number of object photons (P) in the total exposure.
+4. The number of sub-exposures required to keep within memory constraints is then P/p.
+
+photon number statistics
+bright objects
+python level trigger of pixel boundary update
+CPU-GPU
+overhead
 
 http://galsim-developers.github.io/GalSim/_build/html/gsobject.html#galsim.GSObject.max_sb
 
