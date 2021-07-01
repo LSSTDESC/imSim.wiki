@@ -119,11 +119,11 @@ Estimate the number of sub-exposures required to satisfy available memory constr
 
 Considerations:
 * A Python level trigger of the pixel boundary update would allow high level coordination of sub-exposure operations, as we may not need to do a pixel boundary update after every sub-exposure if the photon memory constraint is more severe. Though if the pixel boundary update operation is relatively brief it can also be done more often for increased accuracy.
-* Knowing the balance of performance between generating photons from the object list and raining them down onto the sensor will inform the feasibility of this approach.
-* brightest objects handled differently?
-* faint objects, do all photons at once, reduce number of objects in main loop
-* CPU-GPU
-* atomic/lock/replication-reduction for multiple threads/work-items accumulation
+* Knowing the balance of performance between generating photons from the object list and raining them down onto the sensor will inform the feasibility of this approach. On GPU-accelerated systems this will depend on which operations are on CPU or GPU, and on how much parallelism can be exposed for each operation on CPU or GPU. It may also be possible to overlap CPU and GPU operations, eg. generate photon lists on CPU threads and rain photons onto the sensor on the GPU, which could be overlapped by double-buffering the photon list.
+* Faint objects: We could do all photons from faint objects first, which would reduce the number of objects in the main loop, reducing the total overhead from looping over the object list multiple times.
+* Bright objects: If these are handled differently we may need to factor that into planning.
+* Some sort of atomic/lock/replication-reduction mechanism will be required to handle race conditions if we are accumulating charge onto the sensor from multiple CPU/threads or GPU/work-items. Mechanism choice likely depends on whether CPU (lock or replication-reduction) or GPU (atomics?). There are opportunities to optimize via photon ordering and parallelism strategies.
+* CPU-GPU, laptops, testing
 
 http://galsim-developers.github.io/GalSim/_build/html/gsobject.html#galsim.GSObject.max_sb
 
