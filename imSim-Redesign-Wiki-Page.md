@@ -100,7 +100,7 @@ Complications with generating the entire list of object photons for an exposure 
 * For some total exposure length the total amount of photon data could exceed available memory.
 * As electrons accumulate in sensor pixels, the effective geometric boundaries of the pixels on the focal plane change, so pixel boundary updates are required during the exposure to accurately model charge accumulation based on photon positions.
 
-Propose a co-solution by approaching the total exposure time through a series of shorter sub-exposures. Given the exposure time for a sub-exposure, photons would be generated for all objects for that sub-exposure time and rained down onto the sensor. Pixel boundaries can be updated and object photon lists can be refreshed between sub-exposures. The process is repeated until the cumulative exposure time from the sub-exposures reaches the total exposure time.
+Propose a co-solution by approaching the total exposure time through a series of shorter sub-exposures. Given the exposure time for a sub-exposure, photons would be generated for all objects for that sub-exposure time and then rained down onto the sensor. Pixel boundaries can be updated and object photon lists can be refreshed between sub-exposures. The process is repeated until the cumulative exposure time from the sub-exposures reaches the total exposure time.
 
 Benefits of this approach:
 * Pixel boundary update accuracy is insensitive to photon order within each sub-exposure, since pixel boundaries will not be updated during a sub-exposure, so the developers are free to try to optimize photon order for performance.
@@ -108,7 +108,8 @@ Benefits of this approach:
 
 Estimate the number of sub-exposures required to accurately update pixel boundaries:
 1. Choose the maximum change (delta) in the number of electrons in a single pixel that should trigger a pixel boundary update.
-2. Given the full well depth (D) of a sensor pixel, the number of sub-exposures required to update pixel boundaries sufficiently often for an object pixel that will reach exactly the full well depth at the end of the exposure is D/delta. Lower surface brightness pixels will be updated more often than necessary, but sufficiently often. Higher surface density pixels will saturate, so the details of the pixel boundaries are not as critical to model in detail, though we should ensure that the results are sufficiently bad. For LSST we expect D = ~100k so for delta ~1k we would expect ~100 sub-exposures, which could be feasible.
+2. Given the full well depth (D) of a sensor pixel, the number of sub-exposures required to update pixel boundaries sufficiently often for an object pixel that will reach exactly the full well depth at the end of the exposure is D/delta. Lower surface brightness pixels will be updated more often than necessary, but sufficiently often. Higher surface density pixels will saturate, so the details of the pixel boundaries are not as critical to model in detail, though we should ensure that the results are sufficiently bad.
+3. For LSST we expect D = ~100k so for delta ~1k we would expect ~100 sub-exposures, which could be feasible.
 
 Estimate the number of sub-exposures required to satisfy available memory constraints:
 1. Choose the amount of memory (M) to be allocated to hold photon data.
@@ -122,9 +123,10 @@ Considerations:
 * Knowing the balance of performance between generating photons from the object list and raining them down onto the sensor will inform the feasibility of this approach. On GPU-accelerated systems this will depend on which operations are on CPU or GPU, and on how much parallelism can be exposed for each operation on CPU or GPU. It may also be possible to overlap CPU and GPU operations, eg. generate photon lists on CPU threads and rain photons onto the sensor on the GPU, which could be overlapped by double-buffering the photon list.
 * Faint objects: We could do all photons from faint objects first, which would reduce the number of objects in the main loop, reducing the total overhead from looping over the object list multiple times.
 * Bright objects: If these are handled differently we may need to factor that into planning.
-* Some sort of atomic/lock/replication-reduction mechanism will be required to handle race conditions if we are accumulating charge onto the sensor from multiple CPU/threads or GPU/work-items. Mechanism choice likely depends on whether CPU (lock or replication-reduction) or GPU (atomics?). There are opportunities to optimize via photon ordering and parallelism strategies.
-* CPU-GPU, laptops, testing
+* Some sort of atomic/lock/replication-reduction mechanism will be required to handle race conditions if we are accumulating charge onto the sensor from multiple CPU/threads or GPU/work-items. Mechanism choice likely depends on whether CPU (locks or replication-reduction) or GPU (atomics?). There are opportunities to optimize via photon ordering and parallelism strategies.
+* Accelerators: Want to take advantage of GPUs, but not be limited by choices related to GPUs. If there are reference implementations of each operation for CPUs then we can always run on a CPU-only system. Regular testing could help keep CPU and GPU implementations of same operation in step. Overlap of operations between CPUs and GPUs should probably be optional. Using programming models with implementations on multiple GPU architectures (eg. OpenMP target/offload) would increase possibilities for portability, though we may want to track what kind of performance losses that might incur. Also not sure if OpenMP target/offload can be used to effectively target CPU threads.
 
+Earlier Adrian had considered using rough estimates of object peak surface brightness (~per-pixel?) to determine sub-exposure cadence for pixel boundary updates, but more general idea of full well depth and delta trigger seems likely better, but here's a link to GalSim max surface-brightness just in case: 
 http://galsim-developers.github.io/GalSim/_build/html/gsobject.html#galsim.GSObject.max_sb
 
 ## Design considerations
