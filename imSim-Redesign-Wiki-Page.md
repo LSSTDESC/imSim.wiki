@@ -94,6 +94,14 @@ In the new design each object will be passed via multi-processing to the GalSim 
 
 ### Multi-sensor type infrastructure
 
+### Sub-exposure approach to photon batches and pixel boundaries
+
+Complications with generating the entire list of object photons at once and raining them down onto a sensor in a single pass:
+* For some total exposure length the total amount of photon data could exceed available memory
+* As electrons accumulate in sensor pixels, the effective geometric boundaries of the pixels on the focal plane change, so pixel boundary updates are required during the exposure to accurately model charge accumulation based on photon positions
+
+http://galsim-developers.github.io/GalSim/_build/html/gsobject.html#galsim.GSObject.max_sb
+
 ## Design considerations
 
 ### Photon Counting Studies
