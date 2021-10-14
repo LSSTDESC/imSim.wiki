@@ -96,6 +96,8 @@ In the new design each object will be passed via multi-processing to the GalSim 
 
 ### Sub-exposure approach to photon batches and pixel boundaries
 
+30 June 2021
+
 Complications with generating the entire list of object photons for an exposure at once and raining them down onto a sensor in a single pass:
 * For some total exposure length the total amount of photon data could exceed available memory.
 * As electrons accumulate in sensor pixels, the effective geometric boundaries of the pixels on the focal plane change, so pixel boundary updates are required during the exposure to accurately model charge accumulation based on photon positions.
@@ -128,6 +130,21 @@ Considerations:
 
 Earlier Adrian had considered using rough estimates of object peak surface brightness (~per-pixel?) to determine sub-exposure cadence for pixel boundary updates, but more general idea of full well depth and delta trigger seems likely better, but here's a link to GalSim max surface-brightness just in case: 
 http://galsim-developers.github.io/GalSim/_build/html/gsobject.html#galsim.GSObject.max_sb
+
+14 October 2021
+
+Follow-up from discussion with James Perry:
+* Add external hook accessible from python layer to trigger pixel boundary update.
+  * Run for entire detector assuming no charge deposition happening, eg. do not need localized triggers and locking mechanisms.
+  * Maintain backward compatibility for current use patterns in code, eg. enable options to disable current triggers and local/locking mechanisms, but also allow old flow control (maybe by default). Also want to check bright object pixel boundaries against backward compatible version - make sure that pixel badness has diffused out far enough.
+* Could we run the flux/detector arrays as integers for imSim? Some of the code looks templated. GPUs often have very good atomics for 4 and 8 byte integers, some have good single precision atomics, fewer have good double precision atomics. Note: CPU atomics are generally not great, but how much that matters depends on collision rate, etc.
+* Consider C++ test driver around charge accumulation code to make performance assessment easier. Currently only tested on CPUs using OpenMP atomics. May want to put effort into profiling/optimizing GPU implementation, especially if using OpenMP/target/offload where it can be a bit difficult to guess what code will be generated (eg. compared to lower level CUDA code).
+* Check Adrian’s cartoon model of imSim:
+  * Iterate through object list and generate photon list - Chris/Jim?
+  * Raytrace photons through optics to focal plane position - Josh/batoid
+  * Interact photon with detector to deposit charge - James/galsim
+  * Redraw pixel boundaries based on charge deposition - James/galsim
+
 
 ## Design considerations
 
