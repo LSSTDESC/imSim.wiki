@@ -131,20 +131,27 @@ Considerations:
 Earlier Adrian had considered using rough estimates of object peak surface brightness (~per-pixel?) to determine sub-exposure cadence for pixel boundary updates, but more general idea of full well depth and delta trigger seems likely better, but here's a link to GalSim max surface-brightness just in case: 
 http://galsim-developers.github.io/GalSim/_build/html/gsobject.html#galsim.GSObject.max_sb
 
-14 October 2021
+14 October 2021 (updated 21 October 2021)
 
 Follow-up from discussion with James Perry:
 * Add external hook accessible from python layer to trigger pixel boundary update.
-  * Run for entire detector assuming no charge deposition happening, eg. do not need localized triggers and locking mechanisms.
-  * Maintain backward compatibility for current use patterns in code, eg. enable options to disable current triggers and local/locking mechanisms, but also allow old flow control (maybe by default). Also want to check bright object pixel boundaries against backward compatible version - make sure that pixel badness has diffused out far enough.
+  * Run for entire detector assuming no charge deposition happening, eg. do not need localized triggers and locking mechanisms. Note: localized triggers and locks were discussed but not implemented, current code has internal trigger to update entire sensor at once.
+  * Could maintain backward compatibility for current use patterns in code, eg. enable options to disable current triggers and local/locking mechanisms, but also allow old flow control (maybe by default). Also want to check bright object pixel boundaries against backward compatible version - make sure that pixel badness has diffused out far enough.
+  * Update: Mike said the current mechanism is not heavily used by many codes, so we can probably remove the internal boundary update trigger and require codes to call the hook from the python control layer.
 * Could we run the flux/detector arrays as integers for imSim? Some of the code looks templated. GPUs often have very good atomics for 4 and 8 byte integers, some have good single precision atomics, fewer have good double precision atomics. Note: CPU atomics are generally not great, but how much that matters depends on collision rate, etc.
+  * Update: Mike said some cases involving interpolated images require floating point (and negative) photon values, but we should be able to test instantiating and using integer detector arrays.
 * Consider C++ test driver around charge accumulation code to make performance assessment easier. Currently only tested on CPUs using OpenMP atomics. May want to put effort into profiling/optimizing GPU implementation, especially if using OpenMP/target/offload where it can be a bit difficult to guess what code will be generated (eg. compared to lower level CUDA code).
+  * Update: Chris pointed out that this effort is independent of other code tasks and can start whenever.
 * Check Adrian’s cartoon model of imSim:
-  * Iterate through object list and generate photon list - Chris/Jim?
+  * Iterate through object list and generate photon list - Mike?
   * Raytrace photons through optics to focal plane position - Josh/batoid
   * Interact photon with detector to deposit charge - James/galsim
   * Redraw pixel boundaries based on charge deposition - James/galsim
-
+* Updates:
+  * Charge deposition cadence is likely limited by pixel boundary update constraints
+  * Batoid cadence could be limited by available memory for photons, eg. fill photon pool from batoid and then cycle through charge deposition
+  * Want to have a fast method for sky background photons, either separately or fractionally mixed in with object photons (expected to be ~100 - ~10,000 photons/pixel depending on band and observing conditions)
+  * Adrian also wants to keep calibration products in mind, eg. fast and consistent method for flats
 
 ## Design considerations
 
