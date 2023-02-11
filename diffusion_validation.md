@@ -83,7 +83,11 @@ The following table summarizes these distributions in terms of median (which cor
 | 50 | 4951 | ITL-3800C-095 | 3.83 | 4.27 |
 | 70 | 2374 | E2V-CCD250-107 | 3.41 | 3.85 |
 
-The latter is derived from fitting the distributions with the model consisting of exponentially distributed conversion depth and gaussian scatter of measured sigmas. Details of the fits are shown [here](../images/validation/diffusion/diffusion_fe55_fits.png). Lowest and highest voltages fits are probably not completely reliable as the histograms deviate from expected shape. All other voltages are described quite well by such simple model.
+The latter is derived from fitting the distributions with the model consisting of exponentially distributed conversion depth and gaussian scatter of measured sigmas. Details of the fits are shown here
+
+[[/images/validation/diffusion/diffusion_fe55_fits.png|width=500px]] 
+
+Lowest and highest voltages fits are probably not completely reliable as the histograms deviate from expected shape. All other voltages are described quite well by such simple model.
 
 Moreover, the data on surface conversion diffusion acquired earlier and published in [Rasmussen et al (2014)](https://arxiv.org/pdf/1407.5655.pdf) are also used for qualitative validation.
 
